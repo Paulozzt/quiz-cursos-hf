@@ -29,6 +29,7 @@ bloque = f"""<!-- Quiz HF · ¿Qué curso te conviene? (MVP) -->
 pagina = f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>¿Qué curso te conviene para el 2027? · High Fitness</title>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Respondé 5 preguntas y te recomendamos 2 cursos online según lo que querés lograr y el tiempo que tenés.">
 <style>html,body{{margin:0;background:#0b0d10}}</style>
 </head><body>

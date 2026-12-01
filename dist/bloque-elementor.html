@@ -110,7 +110,11 @@
   // ---------------- AJUSTES ----------------
   const AJUSTES = {
     // Formulario de regalo (abajo del resultado): alta en la audiencia "High Fitness" de Mailchimp
-    mailchimp: { host: "cursoshighfitness.us2.list-manage.com", u: "b54a9047683fdd2dd9a6ebfe1", id: "b439c37379", tags: "" }, // tags = ID numérico de la etiqueta (opcional)
+    mailchimp: {
+      host: "cursoshighfitness.us2.list-manage.com", u: "b54a9047683fdd2dd9a6ebfe1", id: "b439c37379",
+      // Etiquetas de la audiencia High Fitness (IDs creados el 01/12/2026): origen + interés según el área elegida
+      tags: { origen: 1962649, musculo: 1962650, grupal: 1962651, rend: 1962652, esp: 1962653, nutri: 1962654, mov: 1962655 },
+    },
     webhook: "", // opcional: URL que además recibe {nombre, email, respuestas, recomendados}
     utm: "utm_source=quiz&utm_medium=landing&utm_campaign=quiz-cursos-2027",
     // Promo: se muestra solo entre esas fechas (hora Argentina)
@@ -265,7 +269,7 @@
 
   // Alta en Mailchimp: el mismo POST que hace un formulario embebido de Mailchimp, pero dentro de un
   // iframe oculto para no salir de la página. (El viejo endpoint JSONP "post-json" ya no responde.)
-  function suscribir({ nombre, email }) {
+  function suscribir({ nombre, email, area }) {
     return new Promise((ok) => {
       const m = AJUSTES.mailchimp;
       const nom = "hfq_mc_" + Date.now();
@@ -275,7 +279,7 @@
       form.method = "POST"; form.target = nom; form.style.display = "none";
       form.action = `https://${m.host}/subscribe/post?u=${m.u}&id=${m.id}`;
       const campos = { EMAIL: email, FNAME: nombre, ["b_" + m.u + "_" + m.id]: "" };
-      if (m.tags) campos.tags = m.tags;
+      campos.tags = [m.tags.origen, m.tags[area]].filter(Boolean).join(","); // quiz-cursos-2027 + interes-<área>
       for (const [k, v] of Object.entries(campos)) { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; form.appendChild(i); }
       document.body.appendChild(ifr); document.body.appendChild(form);
       let listo = false;
@@ -363,7 +367,7 @@
       if (!/^\S+@\S+\.\S+$/.test(f.email)) return setMsg("Revisá el mail.");
       setEstado("enviando"); setMsg("");
       try {
-        await suscribir(f);
+        await suscribir({ ...f, area: r.area });
         setEstado("ok");
         track("Lead", { content_name: "quiz-cursos", tema: r.tema });
         if (AJUSTES.webhook) fetch(AJUSTES.webhook, { method: "POST", headers: { "Content-Type": "application/json" },
