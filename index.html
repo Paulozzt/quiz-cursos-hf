@@ -159,7 +159,7 @@
     "grupal-hibrido": { n: "entrenamiento híbrido", corto: [23835], medio: [40643], largo: [], manual: [51318, 40740], cerca: "grupal-funcional" },
     "grupal-gap": { n: "glúteos, abdomen y piernas", corto: [], medio: [21425], largo: [], manual: [16935], cerca: "grupal-funcional" },
     "grupal-kettlebell": { n: "kettlebells", corto: [15731], medio: [47567, 47820], largo: [], manual: [], cerca: "grupal-funcional" },
-    "rend-general": { n: "preparación física", corto: [15737], medio: [25270, 22584, 50171], largo: [20430], manual: [], cerca: "musculo-fuerza" },
+    "rend-general": { n: "preparación física", corto: [15737], medio: [25270, 22584, 50171], largo: [20430], manual: [], cerca: "musculo-fuerza", primero: 25270 }, // Paulo 01/12: la ideal es PF desde Cero; el Diplomado, como alternativa
     "rend-combate": { n: "deportes de combate", corto: [33925, 34664], medio: [], largo: [32653], manual: [16918], cerca: "rend-general" },
     "rend-futbol": { n: "fútbol", corto: [35379], medio: [], largo: [], manual: [], cerca: "rend-general" },
     "rend-running": { n: "running", corto: [22633], medio: [], largo: [], manual: [], cerca: "rend-general" },
@@ -238,6 +238,13 @@
     if (!b) b = { id: 27479, largo: "medio", tema: r.tema };
     if (b.tema !== r.tema) b.cercano = true;
     out.push(b);
+    // Tema con un curso fijo como opción ideal (ej.: Preparación Física desde Cero); lo que salía primero pasa a alternativa
+    const fijo = TEMAS[r.tema].primero;
+    if (fijo && r.perfil !== "B" && out[0].id !== fijo) {
+      if (out[1].id === fijo) out.reverse();
+      else { out[1] = { ...out[0], cercano: false }; out[0] = { id: fijo, largo: "medio", tema: r.tema }; }
+      return out;
+    }
     // "aplicarlo ya": si la ideal es una formación larga, va primero la más corta
     if (r.prioridad === "ya" && LARGOS.has(out[0].id) && r.perfil !== "B") out.reverse();
     return out;
