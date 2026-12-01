@@ -1,0 +1,442 @@
+<!-- Quiz HF · ¿Qué curso te conviene? (MVP) -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { important: '#hf-quiz', corePlugins: { preflight: false }, theme: { extend: { colors: { hf: '#1592d3' } } } };</script>
+<style>/* Estilos del quiz, todos bajo #hf-quiz para no pisar el resto de la página (Elementor) */
+#hf-quiz { --hf: #1592d3; --ink: #0b0d10; font-family: Roboto, system-ui, sans-serif; color: #fff; background: var(--ink);
+  min-height: 100svh; position: relative; overflow: hidden; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+#hf-quiz *, #hf-quiz *::before, #hf-quiz *::after { box-sizing: border-box; }
+#hf-quiz h1, #hf-quiz h2, #hf-quiz h3, #hf-quiz p { margin: 0; }
+#hf-quiz button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+#hf-quiz::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 90% 55% at 50% 0%, rgba(21,146,211,.28), transparent 70%); }
+#hf-quiz .font-anton { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: .3px; }
+#hf-quiz .hfq-wrap { position: relative; max-width: 760px; margin: 0 auto; padding: 22px 20px 40px; }
+#hf-quiz .hfq-pantalla { display: flex; flex-direction: column; min-height: calc(100svh - 62px); }
+#hf-quiz .hfq-anim { animation: hfq-in .35s cubic-bezier(.16,1,.3,1); }
+@keyframes hfq-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+#hf-quiz .hfq-logo { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%;
+  border: 2px solid var(--hf); font-family: Anton, sans-serif; color: #fff; font-size: 16px; }
+
+#hf-quiz .hfq-btn, #hf-quiz .hfq-btn-b { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 58px;
+  padding: 14px 22px; font-family: Anton, sans-serif; text-transform: uppercase; font-size: 22px; letter-spacing: .5px; text-decoration: none;
+  border-radius: 6px; transition: transform .12s, background .2s; }
+#hf-quiz .hfq-btn { background: var(--hf); color: #fff; box-shadow: 0 10px 30px rgba(21,146,211,.35); }
+#hf-quiz .hfq-btn:hover { background: #1aa3ea; }
+#hf-quiz .hfq-btn-b { background: #fff; color: var(--ink); }
+#hf-quiz .hfq-btn:active, #hf-quiz .hfq-btn-b:active { transform: scale(.98); }
+
+#hf-quiz .hfq-volver { width: 38px; height: 38px; flex: none; border-radius: 50%; background: rgba(255,255,255,.08); font-size: 18px; }
+#hf-quiz .hfq-op { text-align: left; padding: 18px 20px; border-radius: 8px; background: rgba(255,255,255,.06);
+  border: 1.5px solid rgba(255,255,255,.12); font-size: 17px; font-weight: 500; line-height: 1.3; transition: background .15s, border-color .15s; }
+#hf-quiz .hfq-op:hover { border-color: rgba(21,146,211,.7); background: rgba(21,146,211,.1); }
+#hf-quiz .hfq-op-on { border-color: var(--hf); background: rgba(21,146,211,.22); }
+
+#hf-quiz .hfq-input { display: block; width: 100%; margin-top: 6px; padding: 15px 16px; border-radius: 8px; font-size: 17px;
+  background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.15); color: #fff; outline: none; }
+#hf-quiz .hfq-input:focus { border-color: var(--hf); }
+
+#hf-quiz .hfq-card { position: relative; display: flex; flex-direction: column; background: #141920; border: 1.5px solid rgba(255,255,255,.1);
+  border-radius: 12px; overflow: hidden; }
+#hf-quiz .hfq-card-on { border-color: var(--hf); box-shadow: 0 0 0 4px rgba(21,146,211,.18), 0 20px 50px rgba(0,0,0,.45); }
+#hf-quiz .hfq-card .p-5 { display: flex; flex-direction: column; flex: 1; }
+#hf-quiz .hfq-card .p-5 > a { margin-top: auto; }
+#hf-quiz .hfq-card .p-5 > p:nth-of-type(2) { margin-bottom: 16px; }
+#hf-quiz .hfq-tag { position: absolute; z-index: 2; left: 12px; top: 12px; background: var(--hf); color: #fff; font-weight: 900; font-size: 12px;
+  letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 10px; border-radius: 4px; }
+#hf-quiz .hfq-tag-b { background: #fff; color: var(--ink); }
+#hf-quiz .hfq-img { aspect-ratio: 3 / 2; background: #0f1318; display: flex; align-items: center; justify-content: center; }
+#hf-quiz .hfq-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#hf-quiz .hfq-img-m img { object-fit: contain; }
+#hf-quiz .hfq-img-f { padding: 24px; text-align: center; font-size: 28px; line-height: 1; color: #fff;
+  background: linear-gradient(135deg, #0e6a9d, #1592d3); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+#hf-quiz .hfq-promo { border: 1.5px dashed var(--hf); background: rgba(21,146,211,.12); padding: 12px 14px; border-radius: 8px;
+  font-weight: 700; font-size: 15px; line-height: 1.35; }
+
+/* collage de portadas en la portada del quiz */
+#hf-quiz .hfq-collage { position: relative; height: 300px; margin: 18px 0 10px; }
+#hf-quiz .hfq-c { position: absolute; width: 58%; border-radius: 8px; border: 3px solid #fff; box-shadow: 0 18px 40px rgba(0,0,0,.6); }
+#hf-quiz .hfq-c0 { left: 21%; top: 30px; z-index: 6; }
+#hf-quiz .hfq-c1 { left: -4%; top: 0; rotate: -9deg; z-index: 3; }
+#hf-quiz .hfq-c2 { right: -4%; top: 0; rotate: 9deg; z-index: 3; }
+#hf-quiz .hfq-c3 { left: -8%; top: 120px; rotate: -5deg; z-index: 4; }
+#hf-quiz .hfq-c4 { right: -8%; top: 120px; rotate: 6deg; z-index: 4; }
+#hf-quiz .hfq-c5 { display: none; }
+@media (min-width: 640px) { #hf-quiz .hfq-collage { height: 380px; } #hf-quiz .hfq-c { width: 50%; } #hf-quiz .hfq-c0 { left: 25%; } }
+
+/* inicio: dudas flotando */
+#hf-quiz .hfq-dudas { position: relative; height: 276px; margin: 14px 0 14px; }
+#hf-quiz .hfq-duda { position: absolute; white-space: nowrap; font-family: Anton, sans-serif; text-transform: uppercase; font-size: 21px; line-height: 1;
+  padding: 9px 14px 11px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,.25); color: rgba(255,255,255,.85); background: rgba(255,255,255,.04);
+  animation: hfq-flota 5s ease-in-out infinite; }
+#hf-quiz .hfq-d0 { left: 0; top: 6px; rotate: -6deg; }
+#hf-quiz .hfq-d1 { right: 4%; top: 0; rotate: 5deg; background: var(--hf); border-color: var(--hf); color: #fff; animation-delay: -1s; }
+#hf-quiz .hfq-d2 { left: 30%; top: 62px; rotate: 3deg; animation-delay: -2s; }
+#hf-quiz .hfq-d3 { left: 2%; top: 118px; rotate: 4deg; background: #fff; color: #0b0d10; border-color: #fff; animation-delay: -3s; }
+#hf-quiz .hfq-d4 { right: 0; top: 104px; rotate: -5deg; animation-delay: -1.5s; }
+#hf-quiz .hfq-d5 { left: 0; top: 178px; rotate: -3deg; animation-delay: -2.5s; }
+#hf-quiz .hfq-d6 { right: 6%; top: 232px; rotate: 5deg; background: var(--hf); border-color: var(--hf); color: #fff; animation-delay: -.5s; }
+#hf-quiz .hfq-d7 { display: none; }
+@keyframes hfq-flota { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@media (min-width: 640px) { #hf-quiz .hfq-dudas { height: 230px; } #hf-quiz .hfq-d7 { display: block; left: 58%; top: 220px; rotate: -4deg; } #hf-quiz .hfq-duda { font-size: 24px; } }
+
+/* tarjeta: cuerpo, chips y porqué */
+#hf-quiz .hfq-cuerpo { display: flex; flex-direction: column; flex: 1; padding: 18px 18px 20px; }
+#hf-quiz .hfq-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+#hf-quiz .hfq-chip { font-size: 12.5px; font-weight: 700; padding: 5px 9px; border-radius: 99px; background: rgba(21,146,211,.16); color: #9fd7f5; }
+#hf-quiz .hfq-porque { margin: 14px 0 18px; font-size: 14.5px; line-height: 1.4; color: rgba(255,255,255,.7); }
+#hf-quiz .hfq-porque b { color: #fff; }
+#hf-quiz .hfq-cuerpo > a { margin-top: auto; }
+#hf-quiz a.hfq-img { text-decoration: none; }
+
+/* regalo */
+#hf-quiz .hfq-regalo { margin-top: 28px; padding: 22px 20px; border-radius: 12px; background: linear-gradient(135deg, rgba(21,146,211,.22), rgba(21,146,211,.06));
+  border: 1.5px solid rgba(21,146,211,.5); }
+#hf-quiz .hfq-regalo .hfq-input { margin-top: 0; }
+#hf-quiz button[disabled] { opacity: .6; cursor: default; }
+</style>
+<div id="hf-quiz"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js" crossorigin></script>
+<script>window.HF_CATALOGO = {"15044": {"t": "Masterclass Hipertrofia", "url": "https://cursoshighfitness.com/curso/masterclass-hipertrofia/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/10/masterclass-hipertrofia-768x512.webp", "tipo": "curso", "b": "De las bases fisiológicas a la aplicación práctica en el gimnasio.", "clases": 1, "perm": false, "cert": true}, "15923": {"t": "Entrenador Especialista en Hipertrofia", "url": "https://cursoshighfitness.com/curso/curso-especialista-hipertrofia/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Hipertrofia-1-1-768x512.webp", "tipo": "curso", "b": "Hipertrofia muscular con evidencia científica, aplicada a cada cliente.", "clases": 23, "perm": false, "cert": false}, "14686": {"t": "Curso de Personal Trainer e Instructor de Musculación", "url": "https://cursoshighfitness.com/curso/curso-de-personal-trainer-e-instructor-de-musculacion/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/03/Portada-Curso-Personal-Trainer-768x512.webp", "tipo": "curso", "b": "Convertite en instructor de musculación y entrenador personal: la ciencia y la práctica detrás de cada ejercicio.", "clases": 180, "perm": false, "cert": true}, "15062": {"t": "Fuerza e Hipertrofia - El cómo y qué para cada persona", "url": "https://cursoshighfitness.com/curso/fuerza-e-hipertrofia-el-como-y-que-para-cada-persona/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/10/fuerza-e-hipertrofia-como-y-que-768x512.webp", "tipo": "curso", "b": "Herramientas claras para aplicar fuerza e hipertrofia en tu día a día como entrenador.", "clases": 1, "perm": false, "cert": true}, "17082": {"t": "Mecanismos y Prescripción de la Fuerza e Hipertrofia", "url": "https://cursoshighfitness.com/curso/mecanismos-y-prescripcion-de-la-fuerza-e-hipertrofia/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/mecanismos-y-prescripcion-hipertrofia-y-fuerza-768x512.webp", "tipo": "curso", "b": "Los principios de la fuerza y la hipertrofia, con herramientas reales para planificar.", "clases": 3, "perm": true, "cert": false}, "17419": {"t": "Curso Online: Especialista en Fuerza", "url": "https://cursoshighfitness.com/curso/curso-entrenamiento-fuerza/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/01/Especialista-en-Fuerza-768x512.webp", "tipo": "curso", "b": "Programación, técnica y planificación del entrenamiento de fuerza.", "clases": 26, "perm": false, "cert": false}, "15719": {"t": "Workshop Introducción a la Nutrición para Entrenadores Personales", "url": "https://cursoshighfitness.com/curso/workshop-nutricion-entrenadores/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/nutricion-para-entrenadores-768x512.webp", "tipo": "curso", "b": "Guiá a tus alumnos con fundamentos de nutrición basados en evidencia.", "clases": 4, "perm": true, "cert": true}, "23625": {"t": "Armado de Rutinas y Nutrición para la perdida de grasa y ganacia de masa muscular.", "url": "https://cursoshighfitness.com/curso/armado-de-rutinas-y-nutricion-para-la-perdida-de-grasa-y-ganacia-de-masa-muscular/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/03/armado-de-rutinas-y-nutricion-768x512.webp", "tipo": "curso", "b": "Diseñá rutinas y alimentación para perder grasa y ganar músculo.", "clases": 38, "perm": false, "cert": true}, "35400": {"t": "Masterclass de Entrenamiento Funcional", "url": "https://cursoshighfitness.com/curso/masterclass-de-entrenamiento-funcional/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/09/entrenamiento-funcional-768x512.webp", "tipo": "curso", "b": "Desmitificá el entrenamiento funcional y llevalo a tu trabajo.", "clases": 5, "perm": false, "cert": false}, "23835": {"t": "Workshops Entrenamiento Híbrido + Hrx", "url": "https://cursoshighfitness.com/curso/workshops-entrenamiento-hibrido-hrx/", "img": "", "tipo": "curso", "b": "Aprendé a combinar fuerza y resistencia de manera efectiva.", "clases": 7, "perm": true, "cert": true}, "40643": {"t": "Entrenamiento Híbrido y Metodología HRX", "url": "https://cursoshighfitness.com/curso/especialista-en-entrenamiento-hibrido/", "img": "https://cursoshighfitness.com/wp-content/uploads/2026/02/entrenamiento-hibrido-y-metodologia-hrx-768x512.webp", "tipo": "curso", "b": "Combiná fuerza y resistencia sin interferencias y programá sesiones híbridas.", "clases": 23, "perm": false, "cert": false}, "21425": {"t": "Crea Rutinas de Glúteos Abdomen y Piernas + Clases Grupales - Instructorado en GAP", "url": "https://cursoshighfitness.com/curso/rutinas-de-gluteos-abdomen-y-piernas-clases-grupales-instructorado-en-gap/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/03/instructorado-gap-gluteos-abdomen-piernas-768x512.webp", "tipo": "curso", "b": "Clases grupales y rutinas de glúteos, abdomen y piernas con base científica.", "clases": 29, "perm": false, "cert": true}, "15731": {"t": "Cómo Enseñar a Entrenar con Kettlebells", "url": "https://cursoshighfitness.com/curso/workshop-ensenar-a-entrenar-con-kettlebells/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/entrenamiento-con-kettlebells-workshop-768x512.webp", "tipo": "curso", "b": "Enseñá técnica y programación con kettlebells: gimnasio, plaza o casa.", "clases": 2, "perm": true, "cert": true}, "47567": {"t": "Kettlebell Nivel 1 con Jeronimo Milo - Monitor en Pesas Rusas", "url": "https://cursoshighfitness.com/curso/kettlebell-nivel-1-con-jeronimo-milo-monitor-en-pesas-rusas/", "img": "https://cursoshighfitness.com/wp-content/uploads/2026/06/portadas-PT-900-x-600-px-26-768x512.webp", "tipo": "curso", "b": "Metodología, biomecánica y protocolos del sistema kettlebell, con Jerónimo Milo.", "clases": 41, "perm": false, "cert": true}, "47820": {"t": "Kettlebel Nivel 2 con Jeronimo Milo - Coach en Pesas Rusas", "url": "https://cursoshighfitness.com/curso/kettlebel-nivel-2-con-jeronimo-milo-coach-en-pesas-rusas/", "img": "https://cursoshighfitness.com/wp-content/uploads/2026/07/portadas-PT-900-x-600-px-27-768x512.png", "tipo": "curso", "b": "Levantamientos no convencionales con kettlebell, con Jerónimo Milo.", "clases": 20, "perm": false, "cert": true}, "15737": {"t": "Levantamiento de Pesas Aplicado al Deporte", "url": "https://cursoshighfitness.com/curso/workshop-levantamiento-de-pesas-para-deportistas/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/levantamiento-de-pesas-768x512.webp", "tipo": "curso", "b": "El levantamiento de pesas como herramienta para potenciar a tus atletas.", "clases": 4, "perm": true, "cert": true}, "25270": {"t": "Preparación Física desde Cero", "url": "https://cursoshighfitness.com/curso/preparacion-fisica-desde-cero/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/03/preparacion-fisica-desde-cero-768x512.webp", "tipo": "curso", "b": "La ciencia del entrenamiento con herramientas aplicables desde el primer día.", "clases": 34, "perm": false, "cert": true}, "22584": {"t": "Del Gimnasio al Campo - Fuerza, Potencia y Agilidad", "url": "https://cursoshighfitness.com/curso/ciclo-de-webinars-del-gimnasio-al-campo/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/03/del-gimnasio-al-campo-fuerza-potencia-agilidad-768x512.webp", "tipo": "curso", "b": "Fuerza y agilidad que se transfieren al rendimiento deportivo.", "clases": 21, "perm": true, "cert": false}, "50171": {"t": "Del Laboratorio al Campo - Horacio Anselmi", "url": "https://cursoshighfitness.com/curso/del-laboratorio-al-campo-horacio-anselmi/", "img": "https://cursoshighfitness.com/wp-content/uploads/2026/09/del-laboratorio-al-campo-online-horacio-anselmi-curso-768x512.webp", "tipo": "curso", "b": "La metodología de Horacio Anselmi, referente del alto rendimiento, 100% online.", "clases": 22, "perm": false, "cert": false}, "20430": {"t": "Diplomado en Preparación Física", "url": "https://cursoshighfitness.com/curso/diplomado-en-preparacion-fisica/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/02/diplomado-en-preparacion-fisica-768x512.webp", "tipo": "curso", "b": "Aprendé a evaluar, entrenar y gestionar equipos y atletas de todos los niveles.", "clases": 241, "perm": false, "cert": false}, "33925": {"t": "Webinar Zona Media para deportes de combate", "url": "https://cursoshighfitness.com/curso/webinar-zona-media-para-deportes-de-combate/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/08/portadas-PT-900-x-600-px-2-768x512.png", "tipo": "curso", "b": "Core para ganar estabilidad, potencia y transferencia en cada golpe.", "clases": 4, "perm": false, "cert": false}, "34664": {"t": "Bolsa y manoplas con Cristian \"La serpiente\" Bosch - Masterclass", "url": "https://cursoshighfitness.com/curso/bolsa-y-manoplas-con-cristian-la-serpiente-bosch-masetrclass-en-vivo-grabacion/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/09/trabajo-de-bolsa-y-manoplas-768x512.webp", "tipo": "curso", "b": "El método de Cristian \"La Serpiente\" Bosch para bolsa y manoplas.", "clases": 2, "perm": true, "cert": false}, "32653": {"t": "Entrenador de Boxeo", "url": "https://cursoshighfitness.com/curso/curso-online-entrenador-de-boxeo/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/07/portadas-PT-900-x-600-px-3-768x512.png", "tipo": "curso", "b": "La técnica, la ciencia y la práctica detrás de cada golpe. Certificación A.B.A.", "clases": 169, "perm": true, "cert": true}, "35379": {"t": "Fútbol - Ciclo de Masterclass Macro y Micro conceptos + Mindfulness aplicado para la competición", "url": "https://cursoshighfitness.com/curso/futbol-ciclo-de-masterclass/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/09/futbol-micro-y-macro-conceptos-768x512.webp", "tipo": "curso", "b": "Conceptos macro y micro para llevar el fútbol al siguiente nivel.", "clases": 3, "perm": false, "cert": false}, "22633": {"t": "RUNNING - Entrenamiento, programación y Técnica", "url": "https://cursoshighfitness.com/curso/workshops-running-entrenamiento-programacion-y-tecnica/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/03/running-768x512.webp", "tipo": "curso", "b": "Técnica, planificación y biomecánica para correr mejor.", "clases": 3, "perm": false, "cert": false}, "17415": {"t": "Curso Online: Entrenamiento para las Fuerzas", "url": "https://cursoshighfitness.com/curso/curso-entrenamiento-fuerzas/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/01/Entrenamiento-para-las-Fuerzas-1-768x512.webp", "tipo": "curso", "b": "El atleta táctico: planificación para militares, policías y bomberos.", "clases": 9, "perm": true, "cert": false}, "42253": {"t": "Entrenamiento, Nutrición y Salud en la Mujer", "url": "https://cursoshighfitness.com/curso/high-fitness-women-entrenamiento-nutricion-y-salud-en-la-mujer/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/01/Portada-Cursos-High-Fitness-MASTER-3-768x512.png", "tipo": "curso", "b": "La ciencia aplicada a la fisiología femenina: entrenamiento, nutrición y salud.", "clases": 21, "perm": false, "cert": true}, "50667": {"t": "Entrenamiento y Ejercicios Hipopresivos", "url": "https://cursoshighfitness.com/curso/ejercicios-hipopresivos/", "img": "https://cursoshighfitness.com/wp-content/uploads/2026/09/portadas-PT-900-x-600-px-768x512.png", "tipo": "curso", "b": "Enseñá hipopresivos con criterio: evaluación, protocolo y corrección.", "clases": 17, "perm": false, "cert": false}, "15713": {"t": "Entrenamiento en Adultos Mayores - La Fuerza es Salud", "url": "https://cursoshighfitness.com/curso/entrenamiento-adultos-mayores-workshop/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/entrenamiento-en-adultos-mayores-768x512.webp", "tipo": "curso", "b": "Envejecimiento activo con bases científicas y estrategias prácticas.", "clases": 1, "perm": true, "cert": true}, "15659": {"t": "Workshop Taller Entrenamiento Infanto Juvenil a lo Largo de la Vida", "url": "https://cursoshighfitness.com/curso/workshop-entrenamiento-infanto-juvenil/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/entrenamiento-infantojuvenil-a-lo-largo-de-la-vida-768x512.webp", "tipo": "curso", "b": "Fuerza, alfabetismo físico y bienestar en niños y adolescentes.", "clases": 2, "perm": false, "cert": false}, "15939": {"t": "Entrenador Especialista en Niños y Adolescentes", "url": "https://cursoshighfitness.com/curso/curso-entrenador-especialista-en-ninos-y-adolescentes/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Entrenamiento-en-Ninos-y-Adolescentes-1-1-768x512.webp", "tipo": "curso", "b": "Entrenamiento y salud física de niños y adolescentes, con la ciencia más reciente.", "clases": 32, "perm": false, "cert": false}, "15947": {"t": "Entrenamiento en el Embarazo y Posparto", "url": "https://cursoshighfitness.com/curso/entrenamiento-embarazo-posparto/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Entrenamiento-Embarazo-y-posparto-1-1-768x512.webp", "tipo": "curso", "b": "Guiá a tus alumnas de forma segura en el embarazo y el posparto.", "clases": 2, "perm": true, "cert": true}, "32964": {"t": "Taller Entrenamiento y Nutrición en el Embarazo y Posparto", "url": "https://cursoshighfitness.com/curso/taller-entrenamiento-y-nutricion-en-el-embarazo-y-posparto/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/08/entrenamiento-y-nutricion-en-el-embarazo-768x512.webp", "tipo": "curso", "b": "Entrenamiento y nutrición seguros en cada etapa del embarazo y el posparto.", "clases": 6, "perm": true, "cert": true}, "15704": {"t": "Masterclass Dolor y Lesiones en el Entrenamiento Personal", "url": "https://cursoshighfitness.com/curso/masterclass-dolor-y-lesiones-en-el-entrenamiento-personal/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/dolores-y-lesiones-768x512.webp", "tipo": "curso", "b": "Gestioná dolores y prevení lesiones en el entrenamiento personal.", "clases": 2, "perm": true, "cert": true}, "51186": {"t": "Entrenamiento y Salud Articular", "url": "https://cursoshighfitness.com/curso/entrenamiento-y-salud-articular/", "img": "https://cursoshighfitness.com/wp-content/uploads/2026/09/portadas-PT-900-x-600-px-1-768x512.png", "tipo": "curso", "b": "Qué pasa en el cartílago y el tendón bajo carga, y cómo programar con eso.", "clases": 21, "perm": false, "cert": false}, "15944": {"t": "Introducción al Síndrome Metabólico y Obesidad para Entrenadores", "url": "https://cursoshighfitness.com/curso/sindrome-metabolico-obesidad/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Sindrome-Metabolico-y-Obesidad-1-1-768x512.webp", "tipo": "curso", "b": "Por qué el ejercicio es clave en las enfermedades metabólicas.", "clases": 5, "perm": false, "cert": false}, "18240": {"t": "Entrenamiento en enfermedades metabólicas: obesidad, diabetes e hipertensión - pack worshops", "url": "https://cursoshighfitness.com/curso/entrenamiento-en-enfermedades-metabolicas-obesidad-diabetes-e-hipertension-pack-worshops/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/01/Workshop-Enfermedades-Metabolicas-PACK-Diabetes-Obesidad-e-Hipertension-768x512.webp", "tipo": "curso", "b": "Entrenamientos seguros para obesidad, diabetes tipo II e hipertensión.", "clases": 7, "perm": false, "cert": true}, "18293": {"t": "Diplomado en Nutrición Deportiva y Fitness", "url": "https://cursoshighfitness.com/curso/diplomado-en-nutricion-deportiva-y-fitness/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/01/portadas-PT-900-x-600-px-768x512.webp", "tipo": "curso", "b": "Nutrición deportiva y fitness con la ciencia más reciente.", "clases": 217, "perm": false, "cert": false}, "15751": {"t": "Hidratación Aplicada al Deporte y el Entrenamiento", "url": "https://cursoshighfitness.com/curso/workshop-hidratacion-deportiva/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/la-hidratacion-768x512.webp", "tipo": "curso", "b": "Estrategias de hidratación y cómo preparar tus propias bebidas.", "clases": 9, "perm": true, "cert": true}, "19826": {"t": "Suplementación - Pack de Workshops", "url": "https://cursoshighfitness.com/curso/ciclo-webinars-suplementacion/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/02/suplementacion-pack-de-workshops-768x512.webp", "tipo": "curso", "b": "Suplementos aplicados al rendimiento, de forma efectiva y segura.", "clases": 3, "perm": false, "cert": true}, "15674": {"t": "Introducción al Entrenamiento de Movilidad y Flexibilidad", "url": "https://cursoshighfitness.com/curso/introduccion-a-la-movilidad-y-flexibilidad/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/introduccion-movilidad-y-flexibilidad-768x512.webp", "tipo": "curso", "b": "Fundamentos de movilidad y flexibilidad para rendir más y lesionarte menos.", "clases": 4, "perm": false, "cert": false}, "20918": {"t": "Movilidad, Flexibilidad, Liberación Miofascial", "url": "https://cursoshighfitness.com/curso/movilidad-flexibilidad-liberacion-miofascial-curso-de-instructorado/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/02/instructor-en-stretching-movilidad-flexibilidad-miofascial-768x512.webp", "tipo": "curso", "b": "Instructorado en flexibilidad, movilidad y liberación miofascial.", "clases": 18, "perm": false, "cert": false}, "15696": {"t": "Entrenamiento del Core Inteligente de la A a la Z", "url": "https://cursoshighfitness.com/curso/entreamiento-del-core-inteligente-de-la-a-a-la-z/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/core-inteligente-768x512.webp", "tipo": "curso", "b": "Respiración, ontogénesis y estabilidad central, con Ariel Couceiro.", "clases": 1, "perm": true, "cert": true}, "15773": {"t": "Taller Entrenamiento Absoluto del Core", "url": "https://cursoshighfitness.com/curso/entrenamiento-del-core-para-salud-y-deporte/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/core-absoluto-768x512.webp", "tipo": "curso", "b": "El core de la anatomía al rendimiento: del suelo pélvico al powerlifting.", "clases": 1, "perm": true, "cert": true}, "32782": {"t": "Webinar pull up - handstand - pistol - Basado en Curso de Coach de Mov Gimnasticos", "url": "https://cursoshighfitness.com/curso/webinar-movimientos-gimnasticos-basado-en-curso-de-coach-de-mov-gimnasticos/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/03/pull-ups-handstand-y-pistol-768x512.webp", "tipo": "curso", "b": "Técnica y progresiones para pull-ups, muscle-ups y pistols.", "clases": 33, "perm": true, "cert": false}, "14864": {"t": "Coach en Movimientos Gimnásticos y Calistenia", "url": "https://cursoshighfitness.com/curso/coach-en-movimientos-gimnasticos-y-calistenia/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/10/Portada-Coach-Movimientos-Gimnasticos-calistenicos-caliestenia-768x512.webp", "tipo": "curso", "b": "Dominá la técnica de los movimientos gimnásticos y corregí errores.", "clases": 85, "perm": false, "cert": true}, "22052": {"t": "Taller de Snatch / Arranque de Potencia (Weightlifting)", "url": "https://cursoshighfitness.com/curso/taller-de-levantamiento-de-pesas-weightlifting/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/03/snatch-arranque-de-potencia-768x512.webp", "tipo": "curso", "b": "Técnica, análisis y enseñanza del snatch.", "clases": 22, "perm": true, "cert": false}, "27479": {"t": "Anatomía y Biomecánica para el Gimnasio - Ciclo de Workshops3", "url": "https://cursoshighfitness.com/curso/anatomia-y-biomecanica-para-el-gimnasio-ciclo-de-workshops3/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/01/anatomia-y-biomecanica-para-el-gimnasio-768x512.webp", "tipo": "curso", "b": "Los fundamentos del movimiento humano para entrenar de forma segura.", "clases": 12, "perm": false, "cert": false}, "15916": {"t": "Capacitación en RCP y DEA", "url": "https://cursoshighfitness.com/curso/curso-primeros-auxilios-rcp-dea/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/RCP-Y-DEA-1-768x512.webp", "tipo": "curso", "b": "", "clases": 19, "perm": false, "cert": true}, "22013": {"t": "Bases del Análisis e Interpretación de Estudios Científicoss", "url": "https://cursoshighfitness.com/curso/bases-del-analisis-e-interpretacion-de-estudios-cientificoss/", "img": "", "tipo": "curso", "b": "", "clases": 15, "perm": true, "cert": false}, "39269": {"t": "Especialista en Entrenamiento Inteligente - Ariel Couceiro", "url": "https://cursoshighfitness.com/curso/especialista-en-entrenamiento-inteligente/", "img": "https://cursoshighfitness.com/wp-content/uploads/2026/01/entrenamiento-inteligente-768x512.webp", "tipo": "curso", "b": "Dejá de adivinar y empezá a evaluar: biomecánica, respiración y corrección.", "clases": 20, "perm": false, "cert": false}, "34654": {"t": "Sentadilla y Peso Muerto con Ariel Couceiro", "url": "https://cursoshighfitness.com/curso/master-class-sentadilla-y-peso-muerto-con-ariel-couceiro-grabacion/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/09/sentadilla-y-peso-muerto-768x512.webp", "tipo": "curso", "b": "Mejorá y adaptá los dos pilares del entrenamiento de fuerza.", "clases": 2, "perm": true, "cert": false}, "16931": {"t": "Entrenamiento Pectoral y Tríceps - Guía Digital", "url": "https://cursoshighfitness.com/producto/guia-entrenamiento-pectorales-triceps/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Diseno-sin-titulo-14-768x768.webp", "tipo": "manual", "b": "Guía para entrenar pectorales y tríceps con base científica.", "clases": 0, "perm": false, "cert": false}, "18927": {"t": "Ebook Rutinas - Exclusivo", "url": "https://cursoshighfitness.com/producto/ebook-rutinas-exclusivo/", "img": "", "tipo": "manual", "b": "", "clases": 0, "perm": false, "cert": false}, "52428": {"t": "Manual Digital - Guía práctica de entrenamiento funcional", "url": "https://cursoshighfitness.com/producto/manual-digital-guia-practica-de-entrenamiento-funcional/", "img": "https://cursoshighfitness.com/wp-content/uploads/2026/10/Guia-practica-ENTRENAMIENTO-FUNCIONAL-mockup-tablet-768x768.webp", "tipo": "manual", "b": "Para diseñar, dosificar, adaptar y progresar sesiones de funcional.", "clases": 0, "perm": false, "cert": false}, "51318": {"t": "Manual Digital - Cómo dar una clase de HIBRIDO HRX", "url": "https://cursoshighfitness.com/producto/manual-digital-como-dar-una-clase-de-hibrido-hrx/", "img": "https://cursoshighfitness.com/wp-content/uploads/2026/10/Como-dar-una-clase-de-HIBRIDO-mockup-tablet-768x768.webp", "tipo": "manual", "b": "Para diseñar, dirigir y progresar clases de Híbrido y HRX.", "clases": 0, "perm": false, "cert": false}, "40740": {"t": "Libro Digital Entrenamiento Híbrido", "url": "https://cursoshighfitness.com/producto/libro-digital-entrenamiento-hibrido/", "img": "https://cursoshighfitness.com/wp-content/uploads/2026/02/imagen-ebook-entrenamiento-hibrido-768x768.png", "tipo": "manual", "b": "El libro de entrenamiento híbrido de High Fitness.", "clases": 0, "perm": false, "cert": false}, "16935": {"t": "Entrenamiento de Glúteos - Guía Digital", "url": "https://cursoshighfitness.com/producto/guia-y-rutinas-de-entrenamiento-de-gluteos/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/guia-de-gluteos-de-aceros-con-rutina-768x768.webp", "tipo": "manual", "b": "Ejercicios y estrategias para la fuerza, el tamaño y la función de los glúteos.", "clases": 0, "perm": false, "cert": false}, "16918": {"t": "Entrenamiento Físico para Deportes de Combate - Guía Digital", "url": "https://cursoshighfitness.com/producto/guia-entrenamiento-artes-marciales/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Diseno-sin-titulo-11-768x768.webp", "tipo": "manual", "b": "Entrenamiento físico para artes marciales y deportes de combate.", "clases": 0, "perm": false, "cert": false}, "15826": {"t": "Entrenamiento y Acondicionamiento en Policias, Militares y Bomberos", "url": "https://cursoshighfitness.com/producto/entrenamiento-acondicionamiento-y-preparacion-fisica/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Entreamiento-y-acondicionamiento-fuerzas-3-768x768.png", "tipo": "manual", "b": "Entrenamiento y preparación física para militares, policías y bomberos.", "clases": 0, "perm": false, "cert": false}, "52437": {"t": "Manual Digital - Preparación física para bomberos", "url": "https://cursoshighfitness.com/producto/manual-digital-preparacion-fisica-para-bomberos/", "img": "https://cursoshighfitness.com/wp-content/uploads/2026/10/Preparacion-fisica-para-BOMBEROS-mockup-tablet-768x768.webp", "tipo": "manual", "b": "Para evaluar, prescribir y sostener el entrenamiento de bomberos.", "clases": 0, "perm": false, "cert": false}, "34517": {"t": "Entrenamiento y nutrición en la Mujer - HF WOMAN", "url": "https://cursoshighfitness.com/producto/woman-libro-de-salud-entrenamiento-y-nutricion-en-mujeres/", "img": "https://cursoshighfitness.com/wp-content/uploads/2025/08/WOMAN-libro-de-salud-entrenamiento-y-nutricion-en-mujeres-6-768x768.png", "tipo": "manual", "b": "Salud, entrenamiento y nutrición en la mujer.", "clases": 0, "perm": false, "cert": true}, "16926": {"t": "Estrés en la Mujer - Guía Digital", "url": "https://cursoshighfitness.com/producto/guia-manejo-estres-en-la-mujer/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Diseno-sin-titulo-12-768x768.webp", "tipo": "manual", "b": "El estrés desde una mirada integral y cómo manejarlo.", "clases": 0, "perm": false, "cert": false}, "15072": {"t": "High Fitness ADULTS - Entrenamiento en Personas mayores", "url": "https://cursoshighfitness.com/producto/high-fitness-adults-entrenamiento-en-personas-mayores/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/10/Adults-768x768.webp", "tipo": "manual", "b": "Entrenamiento en personas mayores con base científica.", "clases": 0, "perm": false, "cert": false}, "15076": {"t": "High Fitness KIDS - Entrenamiento en niños y Adolescentes", "url": "https://cursoshighfitness.com/producto/high-fitness-kids-entrenamiento-en-ninos-y-adolescentes/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/10/high-fitness-kids-entrenamiento-de-ninos-y-adolescentes-768x768.png", "tipo": "manual", "b": "Entrenamiento físico infanto-juvenil.", "clases": 0, "perm": false, "cert": false}, "52431": {"t": "Manual Digital - Entrenamiento para niños", "url": "https://cursoshighfitness.com/producto/manual-digital-entrenamiento-para-ninos/", "img": "https://cursoshighfitness.com/wp-content/uploads/2026/10/Entrenamiento-para-NINOS-mockup-tablet-768x768.webp", "tipo": "manual", "b": "Para entender, prescribir y adaptar clases para niños.", "clases": 0, "perm": false, "cert": false}, "44720": {"t": "Ejercicio Clínico  - Libro Digital", "url": "https://cursoshighfitness.com/producto/ejercicio-clinico-libro-digital/", "img": "https://cursoshighfitness.com/wp-content/uploads/2026/04/WOMAN-libro-de-salud-entrenamiento-y-nutricion-en-mujeres-3-768x768.png", "tipo": "manual", "b": "Fisiopatología aplicada y criterios de prescripción de ejercicio clínico.", "clases": 0, "perm": false, "cert": false}, "15810": {"t": "Nutrición para Entrenadores - Una Guía de Fácil Comprensión", "url": "https://cursoshighfitness.com/producto/nutricion-deportiva-y-fitness-evidencia-cientifica/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Nutricion-para-entrenadores-high-fitness-2-768x768.png", "tipo": "manual", "b": "Los fundamentos de la nutrición deportiva, fáciles de entender.", "clases": 0, "perm": false, "cert": false}, "46342": {"t": "Movilidad Integral - Flexibilidad, movilidad y liberación miofascial - Libro Digital", "url": "https://cursoshighfitness.com/producto/movilidad-integral-flexibilidad-movilidad-y-liberacion-miofascial-libro-digital/", "img": "https://cursoshighfitness.com/wp-content/uploads/2026/06/Flexibilidad-Integral-Portada-768x768.png", "tipo": "manual", "b": "Movilidad, flexibilidad y liberación miofascial.", "clases": 0, "perm": false, "cert": false}, "31838": {"t": "ebook pull up", "url": "https://cursoshighfitness.com/producto/ebook-pull-up/", "img": "https://cursoshighfitness.com/wp-content/uploads/2024/01/Nutricion-para-entrenadores-high-fitness-1-768x768.png", "tipo": "manual", "b": "", "clases": 0, "perm": false, "cert": false}};</script>
+<script>// Quiz HF · ¿Qué curso te conviene? — MVP (React 18 + htm, sin build). CATALOGO lo inyecta build.py.
+(function () {
+  const { useState, useEffect, useMemo } = React;
+  const html = htm.bind(React.createElement);
+
+  // ---------------- AJUSTES ----------------
+  const AJUSTES = {
+    // Formulario de regalo (abajo del resultado): alta en la audiencia "High Fitness" de Mailchimp
+    mailchimp: { host: "cursoshighfitness.us2.list-manage.com", u: "b54a9047683fdd2dd9a6ebfe1", id: "b439c37379", tags: "" }, // tags = ID numérico de la etiqueta (opcional)
+    webhook: "", // opcional: URL que además recibe {nombre, email, respuestas, recomendados}
+    utm: "utm_source=quiz&utm_medium=landing&utm_campaign=quiz-cursos-2027",
+    // Promo: se muestra solo entre esas fechas (hora Argentina)
+    promo: { desde: "2026-12-09", hasta: "2026-12-28", texto: "20% OFF con el cupón NAVIDADHF + hasta 6 cuotas sin interés (Argentina)" },
+  };
+
+  const C = window.HF_CATALOGO || {};
+
+  // Nombres cortos para las tarjetas (el título de Woo es largo)
+  const NOMBRE = {
+    14686: "Personal Trainer e Instructor de Musculación", 17419: "Especialista en Fuerza", 17415: "Entrenamiento para las Fuerzas",
+    23625: "Armado de Rutinas y Nutrición", 21425: "Instructorado GAP: Glúteos, Abdomen y Piernas", 47567: "Kettlebell Nivel 1: Monitor en Pesas Rusas",
+    47820: "Kettlebell Nivel 2: Coach en Pesas Rusas", 22584: "Del Gimnasio al Campo", 34664: "Bolsa y Manoplas (masterclass)",
+    35379: "Fútbol: Ciclo de Masterclass", 22633: "Running: Entrenamiento, Programación y Técnica", 15659: "Entrenamiento Infanto Juvenil (workshop)",
+    32964: "Entrenamiento y Nutrición en el Embarazo", 15704: "Masterclass Dolor y Lesiones", 15944: "Síndrome Metabólico y Obesidad",
+    18240: "Enfermedades Metabólicas: Obesidad, Diabetes e Hipertensión", 32782: "Webinar Pull Up, Handstand y Pistol", 22052: "Taller de Snatch (Arranque)",
+    27479: "Anatomía y Biomecánica para el Gimnasio", 39269: "Especialista en Entrenamiento Inteligente", 34654: "Sentadilla y Peso Muerto",
+    16931: "Guía Pectoral y Tríceps", 52428: "Manual: Guía Práctica de Entrenamiento Funcional", 51318: "Manual: Cómo dar una Clase de Híbrido HRX",
+    16935: "Guía de Entrenamiento de Glúteos", 16918: "Guía: Entrenamiento Físico para Deportes de Combate", 15826: "Libro: Policías, Militares y Bomberos",
+    52437: "Manual: Preparación Física para Bomberos", 34517: "Libro HF Woman", 16926: "Guía: Estrés en la Mujer", 15072: "Libro HF Adults",
+    15076: "Libro HF Kids", 52431: "Manual: Entrenamiento para Niños", 44720: "Libro: Ejercicio Clínico", 15810: "Libro: Nutrición para Entrenadores",
+    46342: "Libro: Movilidad Integral", 15062: "Fuerza e Hipertrofia: el Cómo y Qué", 17082: "Mecanismos y Prescripción de la Fuerza e Hipertrofia",
+    15719: "Introducción a la Nutrición para Entrenadores", 23835: "Workshops de Entrenamiento Híbrido + HRX", 15713: "Adultos Mayores: la Fuerza es Salud",
+    15737: "Levantamiento de Pesas Aplicado al Deporte", 33925: "Zona Media para Deportes de Combate",
+  };
+  const nombre = (id) => NOMBRE[id] || (C[id] && C[id].t) || "";
+
+  // ---------------- TEMAS: qué producto sale por largo ----------------
+  // corto = masterclass/workshop/taller · medio = especialista · largo = formación completa · manual = libro/guía
+  const TEMAS = {
+    "musculo-estetica": { n: "estética y masa muscular", corto: [15044], medio: [15923], largo: [14686], manual: [16935, 16931], cerca: "musculo-rutinas" },
+    "musculo-fuerza": { n: "fuerza", corto: [15062, 17082], medio: [17419, 39269], largo: [14686], manual: [], cerca: "tecnica" },
+    "musculo-rutinas": { n: "rutinas y pérdida de grasa", corto: [15719], medio: [23625], largo: [14686], manual: [15810], cerca: "nutri-basico" },
+    "grupal-funcional": { n: "clases de funcional", corto: [35400], medio: [], largo: [], manual: [52428], cerca: "grupal-gap" },
+    "grupal-hibrido": { n: "entrenamiento híbrido", corto: [23835], medio: [40643], largo: [], manual: [51318, 40740], cerca: "grupal-funcional" },
+    "grupal-gap": { n: "glúteos, abdomen y piernas", corto: [], medio: [21425], largo: [], manual: [16935], cerca: "grupal-funcional" },
+    "grupal-kettlebell": { n: "kettlebells", corto: [15731], medio: [47567, 47820], largo: [], manual: [], cerca: "grupal-funcional" },
+    "rend-general": { n: "preparación física", corto: [15737], medio: [25270, 22584, 50171], largo: [20430], manual: [], cerca: "musculo-fuerza" },
+    "rend-combate": { n: "deportes de combate", corto: [33925, 34664], medio: [], largo: [32653], manual: [16918], cerca: "rend-general" },
+    "rend-futbol": { n: "fútbol", corto: [35379], medio: [], largo: [], manual: [], cerca: "rend-general" },
+    "rend-running": { n: "running", corto: [22633], medio: [], largo: [], manual: [], cerca: "rend-general" },
+    "rend-fuerzas": { n: "fuerzas de seguridad", corto: [], medio: [17415], largo: [], manual: [15826, 52437], cerca: "rend-general" },
+    "esp-mujer": { n: "entrenamiento en la mujer", corto: [], medio: [42253, 50667], largo: [], manual: [34517, 16926], cerca: "esp-embarazo" },
+    "esp-mayores": { n: "adultos mayores", corto: [15713], medio: [], largo: [], manual: [15072], cerca: "esp-dolor" },
+    "esp-ninos": { n: "niños y adolescentes", corto: [15659], medio: [15939], largo: [], manual: [15076, 52431], cerca: "rend-general" },
+    "esp-embarazo": { n: "embarazo y posparto", corto: [15947, 32964], medio: [50667], largo: [], manual: [], cerca: "esp-mujer" },
+    "esp-dolor": { n: "dolor y lesiones", corto: [15704], medio: [51186], largo: [], manual: [44720], cerca: "mov-movilidad" },
+    "esp-metabolico": { n: "sobrepeso y diabetes", corto: [15944, 18240], medio: [], largo: [], manual: [], cerca: "musculo-rutinas" },
+    "nutri-completa": { n: "nutrición", corto: [], medio: [23625], largo: [18293], manual: [15810], cerca: "nutri-suple" },
+    "nutri-basico": { n: "nutrición básica", corto: [15719, 15751], medio: [], largo: [], manual: [15810], cerca: "musculo-rutinas" },
+    "nutri-suple": { n: "suplementación", corto: [19826], medio: [], largo: [], manual: [], cerca: "nutri-basico" },
+    "mov-movilidad": { n: "movilidad y flexibilidad", corto: [15674], medio: [20918], largo: [], manual: [46342], cerca: "mov-core" },
+    "mov-core": { n: "core", corto: [15696, 15773], medio: [], largo: [], manual: [], cerca: "mov-movilidad" },
+    "mov-calistenia": { n: "calistenia", corto: [32782], medio: [], largo: [14864], manual: [], cerca: "mov-core" },
+    tecnica: { n: "técnica de los grandes levantamientos", corto: [34654, 15737], medio: [39269, 22052], largo: [], manual: [], cerca: "musculo-fuerza" },
+  };
+  const LARGOS = new Set([14686, 20430, 18293, 32653, 14864]);
+  const PT = 14686;
+
+  // ---------------- PREGUNTAS ----------------
+  const AREAS = {
+    musculo: { q: "¿Qué buscás más?", ops: [["musculo-estetica", "Estética y masa muscular"], ["musculo-fuerza", "Más fuerza"], ["musculo-rutinas", "Armar rutinas y bajar grasa"], ["tecnica", "Técnica: sentadilla, peso muerto, levantamientos"]] },
+    grupal: { q: "¿Qué tipo de clase?", ops: [["grupal-funcional", "Funcional"], ["grupal-hibrido", "Híbrido o crosstraining"], ["grupal-gap", "Glúteos, abdomen y piernas"], ["grupal-kettlebell", "Con kettlebells"]] },
+    rend: { q: "¿Con quién?", ops: [["rend-general", "Deportistas en general"], ["rend-combate", "Deportes de combate"], ["rend-futbol", "Fútbol"], ["rend-running", "Running"], ["rend-fuerzas", "Policía, militares o bomberos"]] },
+    esp: { q: "¿A quién?", ops: [["esp-mujer", "Mujeres"], ["esp-mayores", "Adultos mayores"], ["esp-ninos", "Niños y adolescentes"], ["esp-embarazo", "Embarazo y posparto"], ["esp-dolor", "Personas con dolor o lesiones"], ["esp-metabolico", "Sobrepeso o diabetes"]] },
+    nutri: { q: "¿Qué querés de la nutrición?", ops: [["nutri-completa", "Una formación completa"], ["nutri-basico", "Lo básico para entrenar mejor"], ["nutri-suple", "Suplementación"]] },
+    mov: { q: "¿Qué te interesa?", ops: [["mov-movilidad", "Movilidad y flexibilidad"], ["mov-core", "Core"], ["mov-calistenia", "Calistenia: dominadas, parada de manos"], ["tecnica", "Técnica de los grandes levantamientos"]] },
+  };
+
+  const PREGUNTAS = [
+    { k: "perfil", q: "¿Cómo te describís hoy?", ops: [["A", "Entreno y quiero aprender más"], ["B", "Quiero empezar a trabajar de entrenador"], ["C", "Ya trabajo como entrenador o instructor"], ["D", "Soy profe de Educación Física o estudio la carrera"]] },
+    { k: "area", q: "¿Qué te gustaría lograr en 2027?", ops: [["musculo", "Ganar músculo y fuerza (o que mis alumnos lo logren)"], ["grupal", "Dar clases grupales que funcionen"], ["rend", "Mejorar el rendimiento deportivo"], ["esp", "Entrenar a personas con necesidades especiales"], ["nutri", "Entender la nutrición"], ["mov", "Moverme mejor: movilidad, core y técnica"]] },
+    { k: "tema", dinamica: true },
+    { k: "tiempo", q: "¿Cuánto tiempo real tenés por semana para estudiar?", ops: [["t1", "Menos de 2 horas"], ["t2", "Entre 2 y 5 horas"], ["t3", "Más de 5 horas"]] },
+    { k: "prioridad", q: "¿Qué te importa más?", ops: [["cert", "Tener una certificación"], ["ya", "Aplicarlo ya en mi entrenamiento o mis clases"], ["dif", "Diferenciarme y cobrar más"], ["ritmo", "Aprender a mi ritmo, sin presión"]] },
+  ];
+
+  // ---------------- MOTOR DE RECOMENDACIÓN ----------------
+  // Perfil × tiempo -> los dos "largos" que se buscan (en orden)
+  const REGLA = {
+    A: { t1: ["corto", "manual"], t2: ["medio", "corto"], t3: ["medio", "medio"] },
+    B: { t1: ["pt", "corto"], t2: ["pt", "medio"], t3: ["pt", "medio"] },
+    C: { t1: ["corto", "manual"], t2: ["medio", "corto"], t3: ["largo", "medio"] },
+    D: { t1: ["medio", "corto"], t2: ["medio", "largo"], t3: ["largo", "medio"] },
+  };
+  const VECINOS = { corto: ["corto", "medio", "manual"], medio: ["medio", "corto", "largo"], largo: ["largo", "medio"], manual: ["manual", "corto"] };
+
+  function buscar(tema, largos, usados, perfil) {
+    const T = TEMAS[tema];
+    for (const l of largos) {
+      for (const id of T[l] || []) {
+        if (usados.has(id) || !C[id]) continue;
+        if (perfil === "A" && LARGOS.has(id)) continue; // a quien solo entrena, nunca una formación de 180 clases
+        if ((perfil === "C" || perfil === "D") && id === PT) continue; // ya trabajan: el PT no es su próximo paso
+        return { id, largo: l, tema };
+      }
+    }
+    return null;
+  }
+
+  function recomendar(r) {
+    const usados = new Set();
+    const [l1, l2] = REGLA[r.perfil][r.tiempo];
+    const cerca = TEMAS[r.tema].cerca;
+    const out = [];
+    // 1ª opción: siempre del tema elegido (el largo pedido o el más cercano)
+    let a = l1 === "pt" ? { id: PT, largo: "pt", tema: r.tema } : buscar(r.tema, VECINOS[l1], usados, r.perfil) || buscar(cerca, VECINOS[l1], usados, r.perfil);
+    if (!a) a = { id: 27479, largo: "medio", tema: r.tema };
+    usados.add(a.id);
+    out.push(a);
+    // 2ª opción: el largo pedido en el tema; si no hay, el mismo largo en un tema cercano; después los vecinos
+    let b = buscar(r.tema, [l2], usados, r.perfil) || buscar(cerca, [l2], usados, r.perfil) ||
+      buscar(r.tema, VECINOS[l2], usados, r.perfil) || buscar(cerca, VECINOS[l2], usados, r.perfil);
+    if (!b) b = { id: 27479, largo: "medio", tema: r.tema };
+    if (b.tema !== r.tema) b.cercano = true;
+    out.push(b);
+    // "aplicarlo ya": si la ideal es una formación larga, va primero la más corta
+    if (r.prioridad === "ya" && LARGOS.has(out[0].id) && r.perfil !== "B") out.reverse();
+    return out;
+  }
+
+  const POR_QUE = {
+    pt: "La base para trabajar en un gimnasio: sala, rutinas y cómo enseñar. Es el primer paso de casi todos los que viven de esto.",
+    corto: "Corto y al grano: lo terminás en pocos días y lo aplicás en tu próximo entrenamiento.",
+    medio: "El curso de especialista del tema: te da el método completo, de punta a punta.",
+    largo: "La formación completa. Con el tiempo que tenés, podés ir a fondo y salir con otro nivel.",
+    manual: "Para tener a mano en el gimnasio y aplicar desde hoy, a un precio chico.",
+  };
+  const INTRO = {
+    t1: "Con menos de 2 horas por semana, lo mejor es algo concreto que puedas terminar.",
+    t2: "Con 2 a 5 horas por semana te da para un curso completo a tu ritmo.",
+    t3: "Con más de 5 horas por semana podés apuntar alto.",
+  };
+  const CIERRE = {
+    cert: "Los cursos incluyen certificado.",
+    ya: "Elegimos lo que podés aplicar primero.",
+    dif: "Especializarte es lo que te separa del resto.",
+    ritmo: "Todo es 100% online: avanzás cuando puedas.",
+  };
+
+  // ---------------- UI ----------------
+  const conUtm = (url) => url + (url.includes("?") ? "&" : "?") + AJUSTES.utm;
+  const promoActiva = () => {
+    const hoy = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Buenos_Aires" }));
+    const d = (s, fin) => new Date(s + (fin ? "T23:59:59" : "T00:00:00"));
+    return AJUSTES.promo && hoy >= d(AJUSTES.promo.desde) && hoy <= d(AJUSTES.promo.hasta, true);
+  };
+  const track = (ev, data) => {
+    try { window.fbq && window.fbq(["Lead", "ViewContent"].includes(ev) ? "track" : "trackCustom", ev, data || {}); } catch (e) {}
+    try { (window.dataLayer = window.dataLayer || []).push({ event: "quiz_" + ev, ...(data || {}) }); } catch (e) {}
+  };
+
+  // Alta en Mailchimp: el mismo POST que hace un formulario embebido de Mailchimp, pero dentro de un
+  // iframe oculto para no salir de la página. (El viejo endpoint JSONP "post-json" ya no responde.)
+  function suscribir({ nombre, email }) {
+    return new Promise((ok) => {
+      const m = AJUSTES.mailchimp;
+      const nom = "hfq_mc_" + Date.now();
+      const ifr = document.createElement("iframe");
+      ifr.name = nom; ifr.style.display = "none"; ifr.setAttribute("aria-hidden", "true");
+      const form = document.createElement("form");
+      form.method = "POST"; form.target = nom; form.style.display = "none";
+      form.action = `https://${m.host}/subscribe/post?u=${m.u}&id=${m.id}`;
+      const campos = { EMAIL: email, FNAME: nombre, ["b_" + m.u + "_" + m.id]: "" };
+      if (m.tags) campos.tags = m.tags;
+      for (const [k, v] of Object.entries(campos)) { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; form.appendChild(i); }
+      document.body.appendChild(ifr); document.body.appendChild(form);
+      let listo = false;
+      const fin = () => { if (listo) return; listo = true; ok(); setTimeout(() => { form.remove(); ifr.remove(); }, 4000); };
+      ifr.addEventListener("load", fin);
+      setTimeout(fin, 2500);
+      form.submit();
+    });
+  }
+
+  const Logo = () => html`<div className="flex items-center gap-2"><span className="hfq-logo">HF</span><span className="text-[13px] tracking-[3px] text-white/60 uppercase font-bold">High Fitness</span></div>`;
+
+  const Barra = ({ paso, total }) => html`
+    <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+      <div className="h-full bg-hf rounded-full transition-all duration-300" style=${{ width: `${(paso / total) * 100}%` }}></div>
+    </div>`;
+
+  // Inicio: el dolor es "no sé qué curso hacer". Las dudas flotando lo muestran antes de leer.
+  const DUDAS = ["¿Personal Trainer?", "¿Fuerza?", "¿Hipertrofia?", "¿Funcional?", "¿Nutrición?", "¿Preparación física?", "¿Híbrido?", "¿Movilidad?"];
+  function Inicio({ onStart }) {
+    return html`<div className="hfq-pantalla">
+      <${Logo} />
+      <div className="hfq-dudas" aria-hidden="true">
+        ${DUDAS.map((d, i) => html`<span key=${d} className=${"hfq-duda hfq-d" + i}>${d}</span>`)}
+      </div>
+      <h1 className="font-anton uppercase leading-[.95] text-[42px] sm:text-[56px]">Querés formarte <span className="text-hf">y no sabés por dónde empezar</span></h1>
+      <p className="mt-4 text-white/80 text-[17px] leading-snug">Hay demasiados cursos y elegir mal es perder tiempo y plata.</p>
+      <p className="mt-2 text-white/80 text-[17px] leading-snug">Respondé 5 preguntas y te decimos <b className="text-white">cuál te conviene a vos</b>, según lo que querés lograr y el tiempo que tenés.</p>
+      <button className="hfq-btn mt-7" onClick=${onStart}>Descubrir mi curso</button>
+      <p className="mt-3 text-[13px] text-white/50">Un minuto. Sin registrarte. Ves el resultado al toque.</p>
+    </div>`;
+  }
+
+  function Pregunta({ preg, paso, total, valor, onElegir, onVolver }) {
+    return html`<div className="hfq-pantalla">
+      <div className="flex items-center gap-3">
+        <button className="hfq-volver" onClick=${onVolver} aria-label="Volver">←</button>
+        <${Barra} paso=${paso} total=${total} />
+        <span className="text-[13px] text-white/50 tabular-nums">${paso}/${total}</span>
+      </div>
+      <h2 className="mt-8 font-anton uppercase text-[32px] sm:text-[40px] leading-[1]">${preg.q}</h2>
+      <div className="mt-6 flex flex-col gap-3">
+        ${preg.ops.map(([k, t]) => html`<button key=${k} className=${"hfq-op" + (valor === k ? " hfq-op-on" : "")} onClick=${() => onElegir(k)}>${t}</button>`)}
+      </div>
+    </div>`;
+  }
+
+  const TIPO = { pt: "Formación completa", largo: "Formación completa", medio: "Curso de especialista", corto: "Masterclass o workshop", manual: "Manual digital" };
+
+  function Tarjeta({ rec, etiqueta, destacada }) {
+    const p = C[rec.id];
+    if (!p) return null;
+    const esManual = p.tipo === "manual";
+    const chips = [TIPO[rec.largo] || (esManual ? "Manual digital" : "Curso online")];
+    if (!esManual) chips.push("100% online");
+    if (!esManual && p.clases >= 10 && rec.id !== 32782) chips.push(`${p.clases} clases`);
+    if (!esManual && p.perm) chips.push("Acceso permanente");
+    if (!esManual && p.cert) chips.push("Con certificado");
+    if (esManual) chips.push("PDF para descargar");
+    const porque = rec.cercano ? `Complementa lo que elegiste. ${POR_QUE[rec.largo] || ""}` : POR_QUE[rec.largo];
+    return html`<article className=${"hfq-card" + (destacada ? " hfq-card-on" : "")}>
+      <span className=${"hfq-tag" + (destacada ? "" : " hfq-tag-b")}>${etiqueta}</span>
+      <a className=${"hfq-img" + (esManual ? " hfq-img-m" : "")} href=${conUtm(p.url)} target="_blank" rel="noopener">
+        ${p.img ? html`<img src=${p.img} alt=${nombre(rec.id)} loading="lazy" />` : html`<div className="hfq-img-f font-anton uppercase">${nombre(rec.id)}</div>`}
+      </a>
+      <div className="hfq-cuerpo">
+        <h3 className="font-anton uppercase text-[25px] leading-[1.05]">${nombre(rec.id)}</h3>
+        ${p.b && html`<p className="mt-2 text-white text-[16px] leading-snug font-medium">${p.b}</p>`}
+        <div className="hfq-chips">${chips.slice(0, 4).map((c) => html`<span key=${c} className="hfq-chip">${c}</span>`)}</div>
+        <p className="hfq-porque"><b>Por qué a vos:</b> ${porque}</p>
+        <a className=${destacada ? "hfq-btn" : "hfq-btn-b"} href=${conUtm(p.url)} target="_blank" rel="noopener"
+          onClick=${() => track("ViewContent", { content_ids: [String(rec.id)], content_name: nombre(rec.id) })}>${esManual ? "Ver el manual" : "Ver el curso"}</a>
+      </div>
+    </article>`;
+  }
+
+  function Regalo({ r, recs }) {
+    const [f, setF] = useState({ nombre: "", email: "" });
+    const [estado, setEstado] = useState("");
+    const [msg, setMsg] = useState("");
+    const tema = TEMAS[r.tema].n;
+    const enviar = async (e) => {
+      e.preventDefault();
+      if (!f.nombre.trim()) return setMsg("Poné tu nombre.");
+      if (!/^\S+@\S+\.\S+$/.test(f.email)) return setMsg("Revisá el mail.");
+      setEstado("enviando"); setMsg("");
+      try {
+        await suscribir(f);
+        setEstado("ok");
+        track("Lead", { content_name: "quiz-cursos", tema: r.tema });
+        if (AJUSTES.webhook) fetch(AJUSTES.webhook, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...f, respuestas: r, recomendados: recs.map((x) => ({ id: x.id, nombre: nombre(x.id) })) }) }).catch(() => {});
+      } catch (res) {
+        setEstado("");
+        const t = (res && res.msg) || "";
+        setMsg(/already subscribed|ya est/i.test(t) ? "Ese mail ya está en nuestra lista. ¡Te va a llegar igual!" : "No pudimos anotarte. Probá de nuevo en un rato.");
+      }
+    };
+    if (estado === "ok") return html`<div className="hfq-regalo"><h3 className="font-anton uppercase text-[28px] leading-none">¡Listo, ${f.nombre.split(" ")[0]}!</h3>
+      <p className="mt-2 text-white/80">Revisá tu mail: te llega el material de regalo. Si no lo ves, mirá en Promociones o Spam.</p></div>`;
+    const campo = (k, ph, type) => html`<input className="hfq-input" type=${type} placeholder=${ph} value=${f[k]} onInput=${(e) => setF({ ...f, [k]: e.target.value })} />`;
+    return html`<form className="hfq-regalo" onSubmit=${enviar}>
+      <p className="text-[12px] tracking-[2px] uppercase text-hf font-bold">Regalo</p>
+      <h3 className="mt-1 font-anton uppercase text-[28px] sm:text-[32px] leading-[1]">¿Querés material extra gratis?</h3>
+      <p className="mt-2 text-white/80 leading-snug">Dejanos tu mail y te mandamos contenido de regalo sobre ${tema}.</p>
+      <div className="mt-4 flex flex-col sm:flex-row gap-3">${campo("nombre", "Tu nombre", "text")}${campo("email", "Tu mail", "email")}</div>
+      ${msg && html`<p className="mt-2 text-[#ff8a80] text-[14px]">${msg}</p>`}
+      <button className="hfq-btn mt-4" type="submit" disabled=${estado === "enviando"}>${estado === "enviando" ? "Enviando…" : "Quiero el regalo"}</button>
+      <p className="mt-2 text-[12px] text-white/45">Te podés dar de baja cuando quieras.</p>
+    </form>`;
+  }
+
+  function Resultado({ r, recs, onReiniciar }) {
+    const t = TEMAS[r.tema];
+    useEffect(() => { track("CompleteQuiz", { perfil: r.perfil, tema: r.tema, tiempo: r.tiempo }); }, []);
+    return html`<div className="hfq-pantalla">
+      <${Logo} />
+      <h2 className="mt-6 font-anton uppercase text-[34px] sm:text-[44px] leading-[1]">Esto es lo que <span className="text-hf">te conviene</span></h2>
+      <p className="mt-3 text-white/75 leading-snug">${INTRO[r.tiempo]} Para ${t.n}, estas son tus 2 opciones. ${CIERRE[r.prioridad] || ""}</p>
+      ${promoActiva() && html`<div className="hfq-promo mt-5">${AJUSTES.promo.texto}. Hasta el ${AJUSTES.promo.hasta.split("-").reverse().slice(0, 2).join("/")}.</div>`}
+      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+        <${Tarjeta} rec=${recs[0]} etiqueta="Tu opción ideal" destacada=${true} />
+        <${Tarjeta} rec=${recs[1]} etiqueta=${recs[1].cercano ? "Tu complemento" : "Tu alternativa"} />
+      </div>
+      <${Regalo} r=${r} recs=${recs} />
+      <button className="mt-8 text-white/60 underline underline-offset-4 text-[14px] self-start" onClick=${onReiniciar}>Volver a hacer el quiz</button>
+    </div>`;
+  }
+
+  function App() {
+    const [paso, setPaso] = useState(-1); // -1 inicio · 0..4 preguntas · 5 resultado
+    const [r, setR] = useState({});
+    const total = PREGUNTAS.length;
+
+    const preg = useMemo(() => {
+      if (paso < 0 || paso >= total) return null;
+      const p = PREGUNTAS[paso];
+      if (!p.dinamica) return p;
+      const a = AREAS[r.area];
+      return { k: "tema", q: a.q, ops: a.ops };
+    }, [paso, r.area]);
+
+    const recs = useMemo(() => (r.perfil && r.tema && r.tiempo ? recomendar(r) : null), [r]);
+    useEffect(() => { try { window.scrollTo({ top: document.getElementById("hf-quiz").offsetTop - 10, behavior: "smooth" }); } catch (e) {} }, [paso]);
+
+    const elegir = (k) => {
+      const nr = { ...r, [preg.k]: k };
+      if (preg.k === "area" && r.area !== k) delete nr.tema;
+      setR(nr);
+      setTimeout(() => setPaso(paso + 1), 180);
+    };
+
+    let cuerpo;
+    if (paso === -1) cuerpo = html`<${Inicio} onStart=${() => { track("StartQuiz"); setPaso(0); }} />`;
+    else if (paso < total) cuerpo = html`<${Pregunta} preg=${preg} paso=${paso + 1} total=${total} valor=${r[preg.k]} onElegir=${elegir} onVolver=${() => setPaso(paso - 1)} />`;
+    else cuerpo = html`<${Resultado} r=${r} recs=${recs} onReiniciar=${() => { setR({}); setPaso(-1); }} />`;
+
+    return html`<div className="hfq-wrap"><div key=${paso} className="hfq-anim">${cuerpo}</div></div>`;
+  }
+
+  window.HFQ = { recomendar, TEMAS, AREAS, nombre }; // para pruebas
+  ReactDOM.createRoot(document.getElementById("hf-quiz")).render(html`<${App} />`);
+})();
+</script>

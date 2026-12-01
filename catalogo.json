@@ -1,0 +1,702 @@
+{
+ "15044": {
+  "t": "Masterclass Hipertrofia",
+  "url": "https://cursoshighfitness.com/curso/masterclass-hipertrofia/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/10/masterclass-hipertrofia-768x512.webp",
+  "tipo": "curso",
+  "b": "De las bases fisiológicas a la aplicación práctica en el gimnasio.",
+  "clases": 1,
+  "perm": false,
+  "cert": true
+ },
+ "15923": {
+  "t": "Entrenador Especialista en Hipertrofia",
+  "url": "https://cursoshighfitness.com/curso/curso-especialista-hipertrofia/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Hipertrofia-1-1-768x512.webp",
+  "tipo": "curso",
+  "b": "Hipertrofia muscular con evidencia científica, aplicada a cada cliente.",
+  "clases": 23,
+  "perm": false,
+  "cert": false
+ },
+ "14686": {
+  "t": "Curso de Personal Trainer e Instructor de Musculación",
+  "url": "https://cursoshighfitness.com/curso/curso-de-personal-trainer-e-instructor-de-musculacion/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/03/Portada-Curso-Personal-Trainer-768x512.webp",
+  "tipo": "curso",
+  "b": "Convertite en instructor de musculación y entrenador personal: la ciencia y la práctica detrás de cada ejercicio.",
+  "clases": 180,
+  "perm": false,
+  "cert": true
+ },
+ "15062": {
+  "t": "Fuerza e Hipertrofia - El cómo y qué para cada persona",
+  "url": "https://cursoshighfitness.com/curso/fuerza-e-hipertrofia-el-como-y-que-para-cada-persona/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/10/fuerza-e-hipertrofia-como-y-que-768x512.webp",
+  "tipo": "curso",
+  "b": "Herramientas claras para aplicar fuerza e hipertrofia en tu día a día como entrenador.",
+  "clases": 1,
+  "perm": false,
+  "cert": true
+ },
+ "17082": {
+  "t": "Mecanismos y Prescripción de la Fuerza e Hipertrofia",
+  "url": "https://cursoshighfitness.com/curso/mecanismos-y-prescripcion-de-la-fuerza-e-hipertrofia/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/mecanismos-y-prescripcion-hipertrofia-y-fuerza-768x512.webp",
+  "tipo": "curso",
+  "b": "Los principios de la fuerza y la hipertrofia, con herramientas reales para planificar.",
+  "clases": 3,
+  "perm": true,
+  "cert": false
+ },
+ "17419": {
+  "t": "Curso Online: Especialista en Fuerza",
+  "url": "https://cursoshighfitness.com/curso/curso-entrenamiento-fuerza/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/01/Especialista-en-Fuerza-768x512.webp",
+  "tipo": "curso",
+  "b": "Programación, técnica y planificación del entrenamiento de fuerza.",
+  "clases": 26,
+  "perm": false,
+  "cert": false
+ },
+ "15719": {
+  "t": "Workshop Introducción a la Nutrición para Entrenadores Personales",
+  "url": "https://cursoshighfitness.com/curso/workshop-nutricion-entrenadores/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/nutricion-para-entrenadores-768x512.webp",
+  "tipo": "curso",
+  "b": "Guiá a tus alumnos con fundamentos de nutrición basados en evidencia.",
+  "clases": 4,
+  "perm": true,
+  "cert": true
+ },
+ "23625": {
+  "t": "Armado de Rutinas y Nutrición para la perdida de grasa y ganacia de masa muscular.",
+  "url": "https://cursoshighfitness.com/curso/armado-de-rutinas-y-nutricion-para-la-perdida-de-grasa-y-ganacia-de-masa-muscular/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/03/armado-de-rutinas-y-nutricion-768x512.webp",
+  "tipo": "curso",
+  "b": "Diseñá rutinas y alimentación para perder grasa y ganar músculo.",
+  "clases": 38,
+  "perm": false,
+  "cert": true
+ },
+ "35400": {
+  "t": "Masterclass de Entrenamiento Funcional",
+  "url": "https://cursoshighfitness.com/curso/masterclass-de-entrenamiento-funcional/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/09/entrenamiento-funcional-768x512.webp",
+  "tipo": "curso",
+  "b": "Desmitificá el entrenamiento funcional y llevalo a tu trabajo.",
+  "clases": 5,
+  "perm": false,
+  "cert": false
+ },
+ "23835": {
+  "t": "Workshops Entrenamiento Híbrido + Hrx",
+  "url": "https://cursoshighfitness.com/curso/workshops-entrenamiento-hibrido-hrx/",
+  "img": "",
+  "tipo": "curso",
+  "b": "Aprendé a combinar fuerza y resistencia de manera efectiva.",
+  "clases": 7,
+  "perm": true,
+  "cert": true
+ },
+ "40643": {
+  "t": "Entrenamiento Híbrido y Metodología HRX",
+  "url": "https://cursoshighfitness.com/curso/especialista-en-entrenamiento-hibrido/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2026/02/entrenamiento-hibrido-y-metodologia-hrx-768x512.webp",
+  "tipo": "curso",
+  "b": "Combiná fuerza y resistencia sin interferencias y programá sesiones híbridas.",
+  "clases": 23,
+  "perm": false,
+  "cert": false
+ },
+ "21425": {
+  "t": "Crea Rutinas de Glúteos Abdomen y Piernas + Clases Grupales - Instructorado en GAP",
+  "url": "https://cursoshighfitness.com/curso/rutinas-de-gluteos-abdomen-y-piernas-clases-grupales-instructorado-en-gap/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/03/instructorado-gap-gluteos-abdomen-piernas-768x512.webp",
+  "tipo": "curso",
+  "b": "Clases grupales y rutinas de glúteos, abdomen y piernas con base científica.",
+  "clases": 29,
+  "perm": false,
+  "cert": true
+ },
+ "15731": {
+  "t": "Cómo Enseñar a Entrenar con Kettlebells",
+  "url": "https://cursoshighfitness.com/curso/workshop-ensenar-a-entrenar-con-kettlebells/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/entrenamiento-con-kettlebells-workshop-768x512.webp",
+  "tipo": "curso",
+  "b": "Enseñá técnica y programación con kettlebells: gimnasio, plaza o casa.",
+  "clases": 2,
+  "perm": true,
+  "cert": true
+ },
+ "47567": {
+  "t": "Kettlebell Nivel 1 con Jeronimo Milo - Monitor en Pesas Rusas",
+  "url": "https://cursoshighfitness.com/curso/kettlebell-nivel-1-con-jeronimo-milo-monitor-en-pesas-rusas/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2026/06/portadas-PT-900-x-600-px-26-768x512.webp",
+  "tipo": "curso",
+  "b": "Metodología, biomecánica y protocolos del sistema kettlebell, con Jerónimo Milo.",
+  "clases": 41,
+  "perm": false,
+  "cert": true
+ },
+ "47820": {
+  "t": "Kettlebel Nivel 2 con Jeronimo Milo - Coach en Pesas Rusas",
+  "url": "https://cursoshighfitness.com/curso/kettlebel-nivel-2-con-jeronimo-milo-coach-en-pesas-rusas/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2026/07/portadas-PT-900-x-600-px-27-768x512.png",
+  "tipo": "curso",
+  "b": "Levantamientos no convencionales con kettlebell, con Jerónimo Milo.",
+  "clases": 20,
+  "perm": false,
+  "cert": true
+ },
+ "15737": {
+  "t": "Levantamiento de Pesas Aplicado al Deporte",
+  "url": "https://cursoshighfitness.com/curso/workshop-levantamiento-de-pesas-para-deportistas/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/levantamiento-de-pesas-768x512.webp",
+  "tipo": "curso",
+  "b": "El levantamiento de pesas como herramienta para potenciar a tus atletas.",
+  "clases": 4,
+  "perm": true,
+  "cert": true
+ },
+ "25270": {
+  "t": "Preparación Física desde Cero",
+  "url": "https://cursoshighfitness.com/curso/preparacion-fisica-desde-cero/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/03/preparacion-fisica-desde-cero-768x512.webp",
+  "tipo": "curso",
+  "b": "La ciencia del entrenamiento con herramientas aplicables desde el primer día.",
+  "clases": 34,
+  "perm": false,
+  "cert": true
+ },
+ "22584": {
+  "t": "Del Gimnasio al Campo - Fuerza, Potencia y Agilidad",
+  "url": "https://cursoshighfitness.com/curso/ciclo-de-webinars-del-gimnasio-al-campo/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/03/del-gimnasio-al-campo-fuerza-potencia-agilidad-768x512.webp",
+  "tipo": "curso",
+  "b": "Fuerza y agilidad que se transfieren al rendimiento deportivo.",
+  "clases": 21,
+  "perm": true,
+  "cert": false
+ },
+ "50171": {
+  "t": "Del Laboratorio al Campo - Horacio Anselmi",
+  "url": "https://cursoshighfitness.com/curso/del-laboratorio-al-campo-horacio-anselmi/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2026/09/del-laboratorio-al-campo-online-horacio-anselmi-curso-768x512.webp",
+  "tipo": "curso",
+  "b": "La metodología de Horacio Anselmi, referente del alto rendimiento, 100% online.",
+  "clases": 22,
+  "perm": false,
+  "cert": false
+ },
+ "20430": {
+  "t": "Diplomado en Preparación Física",
+  "url": "https://cursoshighfitness.com/curso/diplomado-en-preparacion-fisica/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/02/diplomado-en-preparacion-fisica-768x512.webp",
+  "tipo": "curso",
+  "b": "Aprendé a evaluar, entrenar y gestionar equipos y atletas de todos los niveles.",
+  "clases": 241,
+  "perm": false,
+  "cert": false
+ },
+ "33925": {
+  "t": "Webinar Zona Media para deportes de combate",
+  "url": "https://cursoshighfitness.com/curso/webinar-zona-media-para-deportes-de-combate/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/08/portadas-PT-900-x-600-px-2-768x512.png",
+  "tipo": "curso",
+  "b": "Core para ganar estabilidad, potencia y transferencia en cada golpe.",
+  "clases": 4,
+  "perm": false,
+  "cert": false
+ },
+ "34664": {
+  "t": "Bolsa y manoplas con Cristian \"La serpiente\" Bosch - Masterclass",
+  "url": "https://cursoshighfitness.com/curso/bolsa-y-manoplas-con-cristian-la-serpiente-bosch-masetrclass-en-vivo-grabacion/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/09/trabajo-de-bolsa-y-manoplas-768x512.webp",
+  "tipo": "curso",
+  "b": "El método de Cristian \"La Serpiente\" Bosch para bolsa y manoplas.",
+  "clases": 2,
+  "perm": true,
+  "cert": false
+ },
+ "32653": {
+  "t": "Entrenador de Boxeo",
+  "url": "https://cursoshighfitness.com/curso/curso-online-entrenador-de-boxeo/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/07/portadas-PT-900-x-600-px-3-768x512.png",
+  "tipo": "curso",
+  "b": "La técnica, la ciencia y la práctica detrás de cada golpe. Certificación A.B.A.",
+  "clases": 169,
+  "perm": true,
+  "cert": true
+ },
+ "35379": {
+  "t": "Fútbol - Ciclo de Masterclass Macro y Micro conceptos + Mindfulness aplicado para la competición",
+  "url": "https://cursoshighfitness.com/curso/futbol-ciclo-de-masterclass/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/09/futbol-micro-y-macro-conceptos-768x512.webp",
+  "tipo": "curso",
+  "b": "Conceptos macro y micro para llevar el fútbol al siguiente nivel.",
+  "clases": 3,
+  "perm": false,
+  "cert": false
+ },
+ "22633": {
+  "t": "RUNNING - Entrenamiento, programación y Técnica",
+  "url": "https://cursoshighfitness.com/curso/workshops-running-entrenamiento-programacion-y-tecnica/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/03/running-768x512.webp",
+  "tipo": "curso",
+  "b": "Técnica, planificación y biomecánica para correr mejor.",
+  "clases": 3,
+  "perm": false,
+  "cert": false
+ },
+ "17415": {
+  "t": "Curso Online: Entrenamiento para las Fuerzas",
+  "url": "https://cursoshighfitness.com/curso/curso-entrenamiento-fuerzas/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/01/Entrenamiento-para-las-Fuerzas-1-768x512.webp",
+  "tipo": "curso",
+  "b": "El atleta táctico: planificación para militares, policías y bomberos.",
+  "clases": 9,
+  "perm": true,
+  "cert": false
+ },
+ "42253": {
+  "t": "Entrenamiento, Nutrición y Salud en la Mujer",
+  "url": "https://cursoshighfitness.com/curso/high-fitness-women-entrenamiento-nutricion-y-salud-en-la-mujer/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/01/Portada-Cursos-High-Fitness-MASTER-3-768x512.png",
+  "tipo": "curso",
+  "b": "La ciencia aplicada a la fisiología femenina: entrenamiento, nutrición y salud.",
+  "clases": 21,
+  "perm": false,
+  "cert": true
+ },
+ "50667": {
+  "t": "Entrenamiento y Ejercicios Hipopresivos",
+  "url": "https://cursoshighfitness.com/curso/ejercicios-hipopresivos/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2026/09/portadas-PT-900-x-600-px-768x512.png",
+  "tipo": "curso",
+  "b": "Enseñá hipopresivos con criterio: evaluación, protocolo y corrección.",
+  "clases": 17,
+  "perm": false,
+  "cert": false
+ },
+ "15713": {
+  "t": "Entrenamiento en Adultos Mayores - La Fuerza es Salud",
+  "url": "https://cursoshighfitness.com/curso/entrenamiento-adultos-mayores-workshop/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/entrenamiento-en-adultos-mayores-768x512.webp",
+  "tipo": "curso",
+  "b": "Envejecimiento activo con bases científicas y estrategias prácticas.",
+  "clases": 1,
+  "perm": true,
+  "cert": true
+ },
+ "15659": {
+  "t": "Workshop Taller Entrenamiento Infanto Juvenil a lo Largo de la Vida",
+  "url": "https://cursoshighfitness.com/curso/workshop-entrenamiento-infanto-juvenil/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/entrenamiento-infantojuvenil-a-lo-largo-de-la-vida-768x512.webp",
+  "tipo": "curso",
+  "b": "Fuerza, alfabetismo físico y bienestar en niños y adolescentes.",
+  "clases": 2,
+  "perm": false,
+  "cert": false
+ },
+ "15939": {
+  "t": "Entrenador Especialista en Niños y Adolescentes",
+  "url": "https://cursoshighfitness.com/curso/curso-entrenador-especialista-en-ninos-y-adolescentes/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Entrenamiento-en-Ninos-y-Adolescentes-1-1-768x512.webp",
+  "tipo": "curso",
+  "b": "Entrenamiento y salud física de niños y adolescentes, con la ciencia más reciente.",
+  "clases": 32,
+  "perm": false,
+  "cert": false
+ },
+ "15947": {
+  "t": "Entrenamiento en el Embarazo y Posparto",
+  "url": "https://cursoshighfitness.com/curso/entrenamiento-embarazo-posparto/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Entrenamiento-Embarazo-y-posparto-1-1-768x512.webp",
+  "tipo": "curso",
+  "b": "Guiá a tus alumnas de forma segura en el embarazo y el posparto.",
+  "clases": 2,
+  "perm": true,
+  "cert": true
+ },
+ "32964": {
+  "t": "Taller Entrenamiento y Nutrición en el Embarazo y Posparto",
+  "url": "https://cursoshighfitness.com/curso/taller-entrenamiento-y-nutricion-en-el-embarazo-y-posparto/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/08/entrenamiento-y-nutricion-en-el-embarazo-768x512.webp",
+  "tipo": "curso",
+  "b": "Entrenamiento y nutrición seguros en cada etapa del embarazo y el posparto.",
+  "clases": 6,
+  "perm": true,
+  "cert": true
+ },
+ "15704": {
+  "t": "Masterclass Dolor y Lesiones en el Entrenamiento Personal",
+  "url": "https://cursoshighfitness.com/curso/masterclass-dolor-y-lesiones-en-el-entrenamiento-personal/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/dolores-y-lesiones-768x512.webp",
+  "tipo": "curso",
+  "b": "Gestioná dolores y prevení lesiones en el entrenamiento personal.",
+  "clases": 2,
+  "perm": true,
+  "cert": true
+ },
+ "51186": {
+  "t": "Entrenamiento y Salud Articular",
+  "url": "https://cursoshighfitness.com/curso/entrenamiento-y-salud-articular/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2026/09/portadas-PT-900-x-600-px-1-768x512.png",
+  "tipo": "curso",
+  "b": "Qué pasa en el cartílago y el tendón bajo carga, y cómo programar con eso.",
+  "clases": 21,
+  "perm": false,
+  "cert": false
+ },
+ "15944": {
+  "t": "Introducción al Síndrome Metabólico y Obesidad para Entrenadores",
+  "url": "https://cursoshighfitness.com/curso/sindrome-metabolico-obesidad/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Sindrome-Metabolico-y-Obesidad-1-1-768x512.webp",
+  "tipo": "curso",
+  "b": "Por qué el ejercicio es clave en las enfermedades metabólicas.",
+  "clases": 5,
+  "perm": false,
+  "cert": false
+ },
+ "18240": {
+  "t": "Entrenamiento en enfermedades metabólicas: obesidad, diabetes e hipertensión - pack worshops",
+  "url": "https://cursoshighfitness.com/curso/entrenamiento-en-enfermedades-metabolicas-obesidad-diabetes-e-hipertension-pack-worshops/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/01/Workshop-Enfermedades-Metabolicas-PACK-Diabetes-Obesidad-e-Hipertension-768x512.webp",
+  "tipo": "curso",
+  "b": "Entrenamientos seguros para obesidad, diabetes tipo II e hipertensión.",
+  "clases": 7,
+  "perm": false,
+  "cert": true
+ },
+ "18293": {
+  "t": "Diplomado en Nutrición Deportiva y Fitness",
+  "url": "https://cursoshighfitness.com/curso/diplomado-en-nutricion-deportiva-y-fitness/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/01/portadas-PT-900-x-600-px-768x512.webp",
+  "tipo": "curso",
+  "b": "Nutrición deportiva y fitness con la ciencia más reciente.",
+  "clases": 217,
+  "perm": false,
+  "cert": false
+ },
+ "15751": {
+  "t": "Hidratación Aplicada al Deporte y el Entrenamiento",
+  "url": "https://cursoshighfitness.com/curso/workshop-hidratacion-deportiva/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/la-hidratacion-768x512.webp",
+  "tipo": "curso",
+  "b": "Estrategias de hidratación y cómo preparar tus propias bebidas.",
+  "clases": 9,
+  "perm": true,
+  "cert": true
+ },
+ "19826": {
+  "t": "Suplementación - Pack de Workshops",
+  "url": "https://cursoshighfitness.com/curso/ciclo-webinars-suplementacion/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/02/suplementacion-pack-de-workshops-768x512.webp",
+  "tipo": "curso",
+  "b": "Suplementos aplicados al rendimiento, de forma efectiva y segura.",
+  "clases": 3,
+  "perm": false,
+  "cert": true
+ },
+ "15674": {
+  "t": "Introducción al Entrenamiento de Movilidad y Flexibilidad",
+  "url": "https://cursoshighfitness.com/curso/introduccion-a-la-movilidad-y-flexibilidad/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/introduccion-movilidad-y-flexibilidad-768x512.webp",
+  "tipo": "curso",
+  "b": "Fundamentos de movilidad y flexibilidad para rendir más y lesionarte menos.",
+  "clases": 4,
+  "perm": false,
+  "cert": false
+ },
+ "20918": {
+  "t": "Movilidad, Flexibilidad, Liberación Miofascial",
+  "url": "https://cursoshighfitness.com/curso/movilidad-flexibilidad-liberacion-miofascial-curso-de-instructorado/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/02/instructor-en-stretching-movilidad-flexibilidad-miofascial-768x512.webp",
+  "tipo": "curso",
+  "b": "Instructorado en flexibilidad, movilidad y liberación miofascial.",
+  "clases": 18,
+  "perm": false,
+  "cert": false
+ },
+ "15696": {
+  "t": "Entrenamiento del Core Inteligente de la A a la Z",
+  "url": "https://cursoshighfitness.com/curso/entreamiento-del-core-inteligente-de-la-a-a-la-z/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/core-inteligente-768x512.webp",
+  "tipo": "curso",
+  "b": "Respiración, ontogénesis y estabilidad central, con Ariel Couceiro.",
+  "clases": 1,
+  "perm": true,
+  "cert": true
+ },
+ "15773": {
+  "t": "Taller Entrenamiento Absoluto del Core",
+  "url": "https://cursoshighfitness.com/curso/entrenamiento-del-core-para-salud-y-deporte/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/11/core-absoluto-768x512.webp",
+  "tipo": "curso",
+  "b": "El core de la anatomía al rendimiento: del suelo pélvico al powerlifting.",
+  "clases": 1,
+  "perm": true,
+  "cert": true
+ },
+ "32782": {
+  "t": "Webinar pull up - handstand - pistol - Basado en Curso de Coach de Mov Gimnasticos",
+  "url": "https://cursoshighfitness.com/curso/webinar-movimientos-gimnasticos-basado-en-curso-de-coach-de-mov-gimnasticos/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/03/pull-ups-handstand-y-pistol-768x512.webp",
+  "tipo": "curso",
+  "b": "Técnica y progresiones para pull-ups, muscle-ups y pistols.",
+  "clases": 33,
+  "perm": true,
+  "cert": false
+ },
+ "14864": {
+  "t": "Coach en Movimientos Gimnásticos y Calistenia",
+  "url": "https://cursoshighfitness.com/curso/coach-en-movimientos-gimnasticos-y-calistenia/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/10/Portada-Coach-Movimientos-Gimnasticos-calistenicos-caliestenia-768x512.webp",
+  "tipo": "curso",
+  "b": "Dominá la técnica de los movimientos gimnásticos y corregí errores.",
+  "clases": 85,
+  "perm": false,
+  "cert": true
+ },
+ "22052": {
+  "t": "Taller de Snatch / Arranque de Potencia (Weightlifting)",
+  "url": "https://cursoshighfitness.com/curso/taller-de-levantamiento-de-pesas-weightlifting/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/03/snatch-arranque-de-potencia-768x512.webp",
+  "tipo": "curso",
+  "b": "Técnica, análisis y enseñanza del snatch.",
+  "clases": 22,
+  "perm": true,
+  "cert": false
+ },
+ "27479": {
+  "t": "Anatomía y Biomecánica para el Gimnasio - Ciclo de Workshops3",
+  "url": "https://cursoshighfitness.com/curso/anatomia-y-biomecanica-para-el-gimnasio-ciclo-de-workshops3/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/01/anatomia-y-biomecanica-para-el-gimnasio-768x512.webp",
+  "tipo": "curso",
+  "b": "Los fundamentos del movimiento humano para entrenar de forma segura.",
+  "clases": 12,
+  "perm": false,
+  "cert": false
+ },
+ "15916": {
+  "t": "Capacitación en RCP y DEA",
+  "url": "https://cursoshighfitness.com/curso/curso-primeros-auxilios-rcp-dea/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/RCP-Y-DEA-1-768x512.webp",
+  "tipo": "curso",
+  "b": "",
+  "clases": 19,
+  "perm": false,
+  "cert": true
+ },
+ "22013": {
+  "t": "Bases del Análisis e Interpretación de Estudios Científicoss",
+  "url": "https://cursoshighfitness.com/curso/bases-del-analisis-e-interpretacion-de-estudios-cientificoss/",
+  "img": "",
+  "tipo": "curso",
+  "b": "",
+  "clases": 15,
+  "perm": true,
+  "cert": false
+ },
+ "39269": {
+  "t": "Especialista en Entrenamiento Inteligente - Ariel Couceiro",
+  "url": "https://cursoshighfitness.com/curso/especialista-en-entrenamiento-inteligente/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2026/01/entrenamiento-inteligente-768x512.webp",
+  "tipo": "curso",
+  "b": "Dejá de adivinar y empezá a evaluar: biomecánica, respiración y corrección.",
+  "clases": 20,
+  "perm": false,
+  "cert": false
+ },
+ "34654": {
+  "t": "Sentadilla y Peso Muerto con Ariel Couceiro",
+  "url": "https://cursoshighfitness.com/curso/master-class-sentadilla-y-peso-muerto-con-ariel-couceiro-grabacion/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/09/sentadilla-y-peso-muerto-768x512.webp",
+  "tipo": "curso",
+  "b": "Mejorá y adaptá los dos pilares del entrenamiento de fuerza.",
+  "clases": 2,
+  "perm": true,
+  "cert": false
+ },
+ "16931": {
+  "t": "Entrenamiento Pectoral y Tríceps - Guía Digital",
+  "url": "https://cursoshighfitness.com/producto/guia-entrenamiento-pectorales-triceps/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Diseno-sin-titulo-14-768x768.webp",
+  "tipo": "manual",
+  "b": "Guía para entrenar pectorales y tríceps con base científica.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "18927": {
+  "t": "Ebook Rutinas - Exclusivo",
+  "url": "https://cursoshighfitness.com/producto/ebook-rutinas-exclusivo/",
+  "img": "",
+  "tipo": "manual",
+  "b": "",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "52428": {
+  "t": "Manual Digital - Guía práctica de entrenamiento funcional",
+  "url": "https://cursoshighfitness.com/producto/manual-digital-guia-practica-de-entrenamiento-funcional/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2026/10/Guia-practica-ENTRENAMIENTO-FUNCIONAL-mockup-tablet-768x768.webp",
+  "tipo": "manual",
+  "b": "Para diseñar, dosificar, adaptar y progresar sesiones de funcional.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "51318": {
+  "t": "Manual Digital - Cómo dar una clase de HIBRIDO HRX",
+  "url": "https://cursoshighfitness.com/producto/manual-digital-como-dar-una-clase-de-hibrido-hrx/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2026/10/Como-dar-una-clase-de-HIBRIDO-mockup-tablet-768x768.webp",
+  "tipo": "manual",
+  "b": "Para diseñar, dirigir y progresar clases de Híbrido y HRX.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "40740": {
+  "t": "Libro Digital Entrenamiento Híbrido",
+  "url": "https://cursoshighfitness.com/producto/libro-digital-entrenamiento-hibrido/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2026/02/imagen-ebook-entrenamiento-hibrido-768x768.png",
+  "tipo": "manual",
+  "b": "El libro de entrenamiento híbrido de High Fitness.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "16935": {
+  "t": "Entrenamiento de Glúteos - Guía Digital",
+  "url": "https://cursoshighfitness.com/producto/guia-y-rutinas-de-entrenamiento-de-gluteos/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/guia-de-gluteos-de-aceros-con-rutina-768x768.webp",
+  "tipo": "manual",
+  "b": "Ejercicios y estrategias para la fuerza, el tamaño y la función de los glúteos.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "16918": {
+  "t": "Entrenamiento Físico para Deportes de Combate - Guía Digital",
+  "url": "https://cursoshighfitness.com/producto/guia-entrenamiento-artes-marciales/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Diseno-sin-titulo-11-768x768.webp",
+  "tipo": "manual",
+  "b": "Entrenamiento físico para artes marciales y deportes de combate.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "15826": {
+  "t": "Entrenamiento y Acondicionamiento en Policias, Militares y Bomberos",
+  "url": "https://cursoshighfitness.com/producto/entrenamiento-acondicionamiento-y-preparacion-fisica/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Entreamiento-y-acondicionamiento-fuerzas-3-768x768.png",
+  "tipo": "manual",
+  "b": "Entrenamiento y preparación física para militares, policías y bomberos.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "52437": {
+  "t": "Manual Digital - Preparación física para bomberos",
+  "url": "https://cursoshighfitness.com/producto/manual-digital-preparacion-fisica-para-bomberos/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2026/10/Preparacion-fisica-para-BOMBEROS-mockup-tablet-768x768.webp",
+  "tipo": "manual",
+  "b": "Para evaluar, prescribir y sostener el entrenamiento de bomberos.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "34517": {
+  "t": "Entrenamiento y nutrición en la Mujer - HF WOMAN",
+  "url": "https://cursoshighfitness.com/producto/woman-libro-de-salud-entrenamiento-y-nutricion-en-mujeres/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2025/08/WOMAN-libro-de-salud-entrenamiento-y-nutricion-en-mujeres-6-768x768.png",
+  "tipo": "manual",
+  "b": "Salud, entrenamiento y nutrición en la mujer.",
+  "clases": 0,
+  "perm": false,
+  "cert": true
+ },
+ "16926": {
+  "t": "Estrés en la Mujer - Guía Digital",
+  "url": "https://cursoshighfitness.com/producto/guia-manejo-estres-en-la-mujer/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Diseno-sin-titulo-12-768x768.webp",
+  "tipo": "manual",
+  "b": "El estrés desde una mirada integral y cómo manejarlo.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "15072": {
+  "t": "High Fitness ADULTS - Entrenamiento en Personas mayores",
+  "url": "https://cursoshighfitness.com/producto/high-fitness-adults-entrenamiento-en-personas-mayores/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/10/Adults-768x768.webp",
+  "tipo": "manual",
+  "b": "Entrenamiento en personas mayores con base científica.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "15076": {
+  "t": "High Fitness KIDS - Entrenamiento en niños y Adolescentes",
+  "url": "https://cursoshighfitness.com/producto/high-fitness-kids-entrenamiento-en-ninos-y-adolescentes/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/10/high-fitness-kids-entrenamiento-de-ninos-y-adolescentes-768x768.png",
+  "tipo": "manual",
+  "b": "Entrenamiento físico infanto-juvenil.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "52431": {
+  "t": "Manual Digital - Entrenamiento para niños",
+  "url": "https://cursoshighfitness.com/producto/manual-digital-entrenamiento-para-ninos/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2026/10/Entrenamiento-para-NINOS-mockup-tablet-768x768.webp",
+  "tipo": "manual",
+  "b": "Para entender, prescribir y adaptar clases para niños.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "44720": {
+  "t": "Ejercicio Clínico  - Libro Digital",
+  "url": "https://cursoshighfitness.com/producto/ejercicio-clinico-libro-digital/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2026/04/WOMAN-libro-de-salud-entrenamiento-y-nutricion-en-mujeres-3-768x768.png",
+  "tipo": "manual",
+  "b": "Fisiopatología aplicada y criterios de prescripción de ejercicio clínico.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "15810": {
+  "t": "Nutrición para Entrenadores - Una Guía de Fácil Comprensión",
+  "url": "https://cursoshighfitness.com/producto/nutricion-deportiva-y-fitness-evidencia-cientifica/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/12/Nutricion-para-entrenadores-high-fitness-2-768x768.png",
+  "tipo": "manual",
+  "b": "Los fundamentos de la nutrición deportiva, fáciles de entender.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "46342": {
+  "t": "Movilidad Integral - Flexibilidad, movilidad y liberación miofascial - Libro Digital",
+  "url": "https://cursoshighfitness.com/producto/movilidad-integral-flexibilidad-movilidad-y-liberacion-miofascial-libro-digital/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2026/06/Flexibilidad-Integral-Portada-768x768.png",
+  "tipo": "manual",
+  "b": "Movilidad, flexibilidad y liberación miofascial.",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ },
+ "31838": {
+  "t": "ebook pull up",
+  "url": "https://cursoshighfitness.com/producto/ebook-pull-up/",
+  "img": "https://cursoshighfitness.com/wp-content/uploads/2024/01/Nutricion-para-entrenadores-high-fitness-1-768x768.png",
+  "tipo": "manual",
+  "b": "",
+  "clases": 0,
+  "perm": false,
+  "cert": false
+ }
+}
