@@ -14,7 +14,7 @@
     webhook: "", // opcional: URL que además recibe {nombre, email, respuestas, recomendados}
     utm: "utm_source=quiz&utm_medium=landing&utm_campaign=quiz-cursos-2027",
     // Promo: se muestra solo entre esas fechas (hora Argentina)
-    promo: { desde: "2026-12-09", hasta: "2026-12-28", texto: "20% OFF con el cupón NAVIDADHF + hasta 6 cuotas sin interés (Argentina)" },
+    promo: { desde: "2026-12-09", hasta: "2026-12-28", texto: "20% OFF con el cupón NAVIDADHF + 3 cuotas sin interés (Argentina)" },
   };
 
   const C = window.HF_CATALOGO || {};
